@@ -96,8 +96,8 @@
   </div>
 </div>
 
-<div style="text-align:center;padding:1rem;">
-  <a href="index.html" class="btn btn-secondary btn-sm" style="display:inline-flex;width:auto;">← Join the game</a>
+<div style="text-align:center;padding:1rem;" id="bottom-nav">
+  <a href="index.html" class="btn btn-secondary btn-sm" style="display:inline-flex;width:auto;" id="join-btn">← Join the game</a>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.min.js"></script>
@@ -149,6 +149,18 @@ async function renderLastHeist() {
     robbed <strong>${victim ? victim.name : h.victim_id}</strong> at
     ${room ? room.name : h.room_id} —
     <span class="loot-flash">+$${h.loot.toLocaleString()}</span>`;
+}
+
+// Handle return-to-game button
+const lbParams = new URLSearchParams(location.search);
+const returnPlayer = lbParams.get("returnPlayer");
+if (returnPlayer && getPlayerById(returnPlayer)) {
+  const p = getPlayerById(returnPlayer);
+  const nav = document.getElementById("bottom-nav");
+  nav.innerHTML = `
+    <a href="play.html?player=${returnPlayer}" class="btn btn-primary" style="display:inline-flex;max-width:300px;margin:0 auto;text-decoration:none;">
+      ${p.emoji} Back to my game
+    </a>`;
 }
 
 // Initial load

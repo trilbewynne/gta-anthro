@@ -15,7 +15,7 @@
 <div class="page">
   <div class="card text-center" style="border-color:rgba(255,45,120,0.3);padding:1.5rem 1.25rem 1rem;">
     <p style="font-size:0.8rem;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.3rem;">Welcome to</p>
-    <h1 style="font-size:1.6rem;margin-bottom:0.5rem;">Haskell Hall Heist Night</h1>
+    <h1 style="font-size:1.6rem;margin-bottom:0.5rem;">The Winter Party</h1>
     <p class="text-muted">Select your identity to begin your criminal career.</p>
   </div>
 
@@ -24,7 +24,7 @@
   <div class="input-group">
     <label for="player-select">Select your name</label>
     <select id="player-select">
-      <option value="">— choose your alias —</option>
+      <option value="">— Who are you? —</option>
     </select>
   </div>
 
@@ -65,6 +65,21 @@ document.addEventListener("DOMContentLoaded", () => {
   const sel = document.getElementById("player-select");
   const btn = document.getElementById("btn-enter");
   const preview = document.getElementById("player-preview");
+
+  // If coming back from leaderboard, auto-redirect to their game
+  const urlParams = new URLSearchParams(location.search);
+  const returnPlayer = urlParams.get("returnPlayer");
+  if (returnPlayer && getPlayerById(returnPlayer)) {
+    location.href = "play.html?player=" + returnPlayer;
+    return;
+  }
+
+  // If they've played before, pre-select their name
+  const savedId = localStorage.getItem("gta_my_id");
+  if (savedId && getPlayerById(savedId)) {
+    sel.value = savedId;
+    sel.dispatchEvent(new Event("change"));
+  }
 
   // Populate dropdown
   PLAYERS.forEach(p => {

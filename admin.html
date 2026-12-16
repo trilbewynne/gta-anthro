@@ -66,13 +66,13 @@
   <!-- ── QR STICKERS ───────────────────────────── -->
   <div id="tab-stickers" class="tab-panel active">
     <p class="text-muted mb-1">
-      Print these QR codes. <strong style="color:var(--pink);">Pink = victim stickers</strong> worn on clothing.
-      <strong style="color:var(--cyan);">Blue = door codes</strong> taped to room doors.
+      Print these QR codes. <strong style="color:var(--pink);">Pink = target stickers</strong> worn on clothing.
+      <strong style="color:var(--cyan);">Blue = stash codes</strong> taped to room doors.
     </p>
 
     <div style="display:flex;gap:0.5rem;margin-bottom:1rem;flex-wrap:wrap;">
-      <button class="btn btn-secondary btn-sm" id="btn-print-victims">Print victim stickers only</button>
-      <button class="btn btn-secondary btn-sm" id="btn-print-rooms">Print door codes only</button>
+      <button class="btn btn-secondary btn-sm" id="btn-print-victims">Print target stickers only</button>
+      <button class="btn btn-secondary btn-sm" id="btn-print-rooms">Print stash codes only</button>
       <button class="btn btn-secondary btn-sm" id="btn-print-all">Print all</button>
     </div>
 
@@ -194,7 +194,7 @@ function generateQRCodes() {
 
     const label = document.createElement("span");
     label.className = "sticker-type type-victim";
-    label.textContent = "🎯 VICTIM";
+    label.textContent = "🎯 TARGET";
 
     const name = document.createElement("div");
     name.className = "sticker-name";
@@ -222,7 +222,7 @@ function generateQRCodes() {
 
     const label = document.createElement("span");
     label.className = "sticker-type type-room";
-    label.textContent = "🚪 DOOR";
+    label.textContent = "🗝 STASH";
 
     const name = document.createElement("div");
     name.className = "sticker-name";
@@ -230,7 +230,7 @@ function generateQRCodes() {
 
     const sub = document.createElement("div");
     sub.className = "sticker-sub";
-    sub.textContent = room.floor + " · $" + room.min.toLocaleString() + "–$" + room.max.toLocaleString();
+    sub.textContent = room.floor;
 
     card.appendChild(label);
     card.appendChild(qrDiv);
@@ -277,11 +277,15 @@ function openPrintPage(filterType) {
     const labelText = labelEl ? labelEl.textContent : "";
     const nameText  = nameEl  ? nameEl.textContent  : "";
     const subText   = subEl   ? subEl.textContent   : "";
+    // For stash codes, strip loot amounts from sub text (keep floor only)
+    const displaySub = type === "room"
+      ? subText.replace(/·?\s*\$[\d,]+–\$[\d,]+/g, "").trim()
+      : subText;
     html += `<div class="card">
       <div class="label ${type}">${labelText}</div>
       <img src="${img.src}" width="130" height="130"/>
       <div class="name">${nameText}</div>
-      <div class="sub">${subText}</div>
+      <div class="sub">${displaySub}</div>
     </div>`;
   });
 

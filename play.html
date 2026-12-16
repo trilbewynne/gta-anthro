@@ -22,21 +22,21 @@
 
   <div style="display:flex;gap:0.6rem;margin-bottom:1.25rem;">
     <button class="btn btn-primary" id="btn-scan-victim" style="flex:1;">
-      🎯 Scan a Victim
+      🎯 Scan a Target
     </button>
     <button class="btn btn-secondary" id="btn-scan-room" style="flex:1;">
-      🚪 Scan a Door
+      🗝 Scan a Stash
     </button>
   </div>
 
-  <!-- Pending target: filled after scanning a victim sticker -->
+  <!-- Pending target: filled after scanning a target sticker -->
   <div id="pending-panel" class="card" style="display:none;border-color:rgba(255,45,120,0.4);">
     <div class="section-label" style="margin-top:0;">Active target</div>
     <div style="display:flex;align-items:center;gap:0.75rem;">
       <span id="pending-emoji" style="font-size:1.8rem;"></span>
       <div>
         <div id="pending-name" style="font-weight:700;"></div>
-        <div id="pending-room" style="font-size:0.82rem;color:var(--cyan);">Go to this location and scan the door</div>
+        <div id="pending-room" style="font-size:0.82rem;color:var(--cyan);">Go to this location and scan the stash</div>
       </div>
     </div>
     <button class="btn btn-secondary mt-1" style="margin-top:0.75rem;" id="btn-clear-target">× Clear target</button>
@@ -45,12 +45,12 @@
   <!-- Mission log -->
   <div class="section-label">Your heist log</div>
   <div id="heist-log">
-    <p class="text-muted text-center" style="padding:1.5rem 0;">No heists yet. Find a victim.</p>
+    <p class="text-muted text-center" style="padding:1.5rem 0;">No heists yet. Find a target.</p>
   </div>
 
   <hr class="divider"/>
   <div style="display:flex;gap:0.6rem;">
-    <a href="leaderboard.html" class="btn btn-secondary" style="flex:1;text-decoration:none;">📊 Leaderboard</a>
+    <a href="leaderboard.html?player=" id="lb-link" class="btn btn-secondary" style="flex:1;text-decoration:none;">📊 Leaderboard</a>
     <a href="index.html" class="btn btn-secondary btn-sm" style="width:auto;padding:0.75rem 1rem;">← Switch player</a>
   </div>
 </div>
@@ -59,7 +59,7 @@
 <div id="scanner-container" style="display:none;">
   <div class="scanner-bar">
     <button class="btn btn-secondary btn-sm" id="btn-close-scanner">✕ Cancel</button>
-    <span class="scanner-label" id="scanner-mode-label">Scanning victim…</span>
+    <span class="scanner-label" id="scanner-mode-label">Scanning target…</span>
   </div>
   <div id="scanner-video-wrap">
     <video id="scanner-video" playsinline muted autoplay></video>
@@ -106,8 +106,8 @@ function showToast(msg, type = "") {
 const params = new URLSearchParams(location.search);
 const myId = params.get("player");
 let myState = null;
-let pendingVictim = null;  // { id, name, roomId, emoji }
-let scanMode = null;       // "victim" | "room"
+let pendingVictim = null;
+let scanMode = null;
 let scanning = false;
 let stream = null;
 let scanCanvas = document.createElement("canvas");
@@ -121,6 +121,12 @@ document.addEventListener("DOMContentLoaded", async () => {
   const me = getPlayerById(myId);
   if (!me) { location.href = "index.html"; return; }
 
+  // Save player id to localStorage so leaderboard can return here
+  localStorage.setItem("gta_my_id", myId);
+
+  // Update leaderboard link to include player id for return trip
+  document.getElementById("lb-link").href = "leaderboard.html?returnPlayer=" + myId;
+
   myState = await ensurePlayer(myId);
 
   document.getElementById("wallet-emoji").textContent = me.emoji;
@@ -128,7 +134,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   updateWalletDisplay(myState?.total_loot || 0);
   loadHeistLog();
 
-  // Restore pending victim from sessionStorage
+  // Restore pending target from sessionStorage
   const saved = sessionStorage.getItem("gta_pending_" + myId);
   if (saved) {
     pendingVictim = JSON.parse(saved);
@@ -146,23 +152,24 @@ async function loadHeistLog() {
   const history = await getRobberHistory(myId);
   const logEl = document.getElementById("heist-log");
 
-  if (!history.length) {
-    logEl.innerHTML = '<p class="text-muted text-center" style="padding:1.5rem 0;">No heists yet. Find a victim.</p>';
+  if (!history || !history.length) {
+    logEl.innerHTML = '<p class="text-muted text-center" style="padding:1.5rem 0;">No heists yet. Find a target.</p>';
     return;
   }
 
   logEl.innerHTML = history.map(h => {
+    const target = getPlayerById(h.victim_id);
     const room = getRoomById(h.room_id);
-    const victim = getPlayerById(h.victim_id);
+    const timeStr = new Date(h.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     return `
       <div class="card card-tight" style="margin-bottom:0.4rem;">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <div>
             <div style="font-weight:600;font-size:0.95rem;">
-              ${victim ? victim.emoji + " " + victim.name : h.victim_id}
+              ${target ? target.emoji + " " + target.name : h.victim_id}
             </div>
             <div style="font-size:0.78rem;color:var(--muted);">
-              ${room ? room.name : h.room_id}
+              ${room ? room.name : h.room_id} · ${timeStr}
             </div>
           </div>
           <div class="money" style="font-size:1.1rem;">+$${h.loot.toLocaleString()}</div>
@@ -195,7 +202,7 @@ document.getElementById("btn-close-scanner").addEventListener("click", closeScan
 async function openScanner(mode) {
   scanMode = mode;
   document.getElementById("scanner-mode-label").textContent =
-    mode === "victim" ? "Scan a victim's sticker" : "Scan a door code";
+    mode === "victim" ? "Scan a target's sticker" : "Scan a stash code";
   document.getElementById("scanner-container").style.display = "flex";
   document.getElementById("scanner-container").style.flexDirection = "column";
 
@@ -245,10 +252,6 @@ function scanFrame() {
 
 // ── QR handler ─────────────────────────────────────────────
 async function handleQR(raw) {
-  // QR codes encode a URL like: https://yoursite.com/play.html?player=player_masco
-  // or for rooms:               https://yoursite.com/room.html?room=H201
-  // We parse the meaningful param out of the URL.
-
   let url;
   try { url = new URL(raw); } catch { showToast("Invalid QR code.", "error"); return; }
 
@@ -256,29 +259,26 @@ async function handleQR(raw) {
   const roomParam   = url.searchParams.get("room");
 
   if (scanMode === "victim") {
-    if (!playerParam) { showToast("That's a door code — scan a victim sticker.", "error"); return; }
+    if (!playerParam) { showToast("That's a stash code — scan a target sticker.", "error"); return; }
     if (playerParam === myId) { showToast("You can't rob yourself… yet.", "error"); return; }
-    const victim = getPlayerById(playerParam);
-    if (!victim) { showToast("Unknown player.", "error"); return; }
+    const target = getPlayerById(playerParam);
+    if (!target) { showToast("Unknown player.", "error"); return; }
 
-    // Set pending victim
-    pendingVictim = victim;
-    sessionStorage.setItem("gta_pending_" + myId, JSON.stringify(victim));
+    pendingVictim = target;
+    sessionStorage.setItem("gta_pending_" + myId, JSON.stringify(target));
     showPendingPanel();
-    showToast("Target acquired: " + victim.name + ". Now go to their office!", "success");
+    showToast("Target acquired: " + target.name + ". Now find their stash!", "success");
 
   } else if (scanMode === "room") {
-    if (!roomParam) { showToast("That's a victim sticker — scan a door first.", "error"); return; }
-    if (!pendingVictim) { showToast("Scan a victim's sticker first.", "error"); return; }
+    if (!roomParam) { showToast("That's a target sticker — scan a stash first.", "error"); return; }
+    if (!pendingVictim) { showToast("Scan a target's sticker first.", "error"); return; }
 
-    // Validate the room matches the pending victim's office
     if (roomParam !== pendingVictim.roomId) {
       const correctRoom = getRoomById(pendingVictim.roomId);
-      showToast("Wrong room! Head to " + (correctRoom?.name || pendingVictim.roomId), "error");
+      showToast("Wrong stash! Head to " + (correctRoom?.name || pendingVictim.roomId), "error");
       return;
     }
 
-    // Execute the heist
     document.getElementById("scanner-hint").textContent = "Processing heist…";
     const result = await attemptHeist(myId, pendingVictim.id, roomParam);
 
@@ -295,15 +295,13 @@ async function handleQR(raw) {
       return;
     }
 
-    // Clear pending
-    const victimName = pendingVictim.name;
+    const targetName = pendingVictim.name;
     const roomName = getRoomById(roomParam)?.name || roomParam;
     pendingVictim = null;
     sessionStorage.removeItem("gta_pending_" + myId);
     document.getElementById("pending-panel").style.display = "none";
 
-    // Show result modal
-    document.getElementById("modal-label").textContent = victimName + " — ROBBED";
+    document.getElementById("modal-label").textContent = targetName + " — ROBBED";
     document.getElementById("modal-loot").textContent = "+$" + result.loot.toLocaleString();
     document.getElementById("modal-room").textContent = roomName;
     document.getElementById("modal-flavor").textContent = result.flavor;
