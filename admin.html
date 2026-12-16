@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Grand Theft Anthro — Admin</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .sticker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    .sticker-card {
+      background: var(--navy);
+      border: 1px solid rgba(0,229,255,0.15);
+      border-radius: 2px;
+      padding: 0.75rem;
+      text-align: center;
+    }
+    .sticker-card canvas { margin: 0 auto; display: block; }
+    .sticker-name { font-size:0.82rem; font-weight:700; margin-top:0.4rem; }
+    .sticker-sub  { font-size:0.68rem; color:var(--muted); margin-top:0.1rem; }
+    .sticker-type { display:inline-block; font-size:0.62rem; letter-spacing:0.1em;
+                    padding:0.15rem 0.4rem; margin-top:0.3rem; }
+    .type-victim { background:rgba(255,45,120,0.15); color:var(--pink); }
+    .type-room   { background:rgba(0,229,255,0.1);   color:var(--cyan); }
+    .tab-row { display:flex; gap:0.5rem; margin-bottom:1.25rem; flex-wrap:wrap; }
+    .tab-btn {
+      flex:1; min-width:120px; padding:0.6rem;
+      background:var(--navy); border:1px solid rgba(255,255,255,0.1);
+      color:var(--muted); font-family:var(--font-ui); font-weight:600;
+      font-size:0.85rem; cursor:pointer; border-radius:2px;
+    }
+    .tab-btn.active { border-color:var(--pink); color:var(--white); background:#1a0d18; }
+    .tab-panel { display:none; }
+    .tab-panel.active { display:block; }
+    @media print {
+      .no-print { display:none!important; }
+      body { background:#fff; color:#000; }
+      .sticker-card { border:1px dashed #aaa; background:#fff; break-inside:avoid; }
+      .sticker-name { color:#000; }
+      .sticker-sub { color:#555; }
+      .type-victim { background:#ffe0ee; color:#a00040; }
+      .type-room   { background:#e0f7ff; color:#005577; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="logo-wrap no-print" style="padding-bottom:0.5rem;">
+  <img src="logo.png" alt="Grand Theft Anthro" style="width:min(200px,60vw);"/>
+</div>
+
+<div class="page no-print">
+  <h2 style="margin-bottom:1rem;">Organizer Panel</h2>
+
+  <div class="tab-row">
+    <button class="tab-btn active" data-tab="tab-stickers">🖨 QR Stickers</button>
+    <button class="tab-btn" data-tab="tab-players">👥 Players</button>
+    <button class="tab-btn" data-tab="tab-rooms">🚪 Rooms</button>
+    <button class="tab-btn" data-tab="tab-reset">⚙️ Reset</button>
+  </div>
+
+  <!-- ── QR STICKERS ───────────────────────────── -->
+  <div id="tab-stickers" class="tab-panel active">
+    <p class="text-muted mb-1">
+      Print these QR codes. <strong style="color:var(--pink);">Pink = victim stickers</strong> worn on clothing.
+      <strong style="color:var(--cyan);">Blue = door codes</strong> taped to room doors.
+    </p>
+
+    <div style="display:flex;gap:0.5rem;margin-bottom:1rem;flex-wrap:wrap;">
+      <button class="btn btn-secondary btn-sm" id="btn-print-victims">Print victim stickers only</button>
+      <button class="btn btn-secondary btn-sm" id="btn-print-rooms">Print door codes only</button>
+      <button class="btn btn-secondary btn-sm" id="btn-print-all">Print all</button>
+    </div>
+
+    <div class="input-group">
+      <label>Base URL (your GitHub Pages URL)</label>
+      <input type="url" id="base-url" placeholder="https://your-username.github.io/gta-anthro"/>
+    </div>
+    <button class="btn btn-primary mb-1" id="btn-generate-qr">Generate QR Codes</button>
+
+    <div id="sticker-grid-container"></div>
+  </div>
+
+  <!-- ── PLAYERS ───────────────────────────────── -->
+  <div id="tab-players" class="tab-panel">
+    <p class="text-muted mb-1">
+      Current players from <code>js/data.js</code>. To add or remove players,
+      edit that file and re-upload to GitHub.
+    </p>
+    <div id="players-table"></div>
+  </div>
+
+  <!-- ── ROOMS ─────────────────────────────────── -->
+  <div id="tab-rooms" class="tab-panel">
+    <p class="text-muted mb-1">
+      All Haskell Hall rooms with their loot ranges. Edit ranges in <code>js/data.js</code>.
+    </p>
+    <div id="rooms-table"></div>
+  </div>
+
+  <!-- ── RESET ─────────────────────────────────── -->
+  <div id="tab-reset" class="tab-panel">
+    <div class="card" style="border-color:rgba(255,68,68,0.3);">
+      <h3 style="color:var(--danger);margin-bottom:0.5rem;">Danger Zone</h3>
+      <p class="text-muted mb-1">
+        These actions permanently delete game data from Supabase.
+        Make sure Supabase credentials are set in <code>js/db.js</code> first.
+      </p>
+      <button class="btn btn-danger mt-2" id="btn-reset-game" style="margin-top:0.75rem;">
+        🗑 Reset entire game (delete all heists + scores)
+      </button>
+    </div>
+
+    <div class="card mt-2" style="margin-top:0.75rem;">
+      <h3 style="margin-bottom:0.5rem;">Reset one player</h3>
+      <div class="input-group">
+        <label>Select player</label>
+        <select id="reset-player-sel"></select>
+      </div>
+      <button class="btn btn-danger btn-sm" id="btn-reset-player">Reset selected player</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── PRINT AREA (hidden on screen) ─────────────────────── -->
+<div id="print-area"></div>
+
+<div id="toast"></div>
+
+<!-- QR code generation library -->
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/data.js"></script>
+<script src="js/db.js"></script>
+<script>
+// ── Toast ──────────────────────────────────────────────────
+const toastEl = document.getElementById("toast");
+function showToast(msg, type = "") {
+  toastEl.textContent = msg;
+  toastEl.className = "show " + type;
+  setTimeout(() => toastEl.className = "", 3000);
+}
+
+// ── Tabs ───────────────────────────────────────────────────
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById(btn.dataset.tab).classList.add("active");
+  });
+});
+
+// ── QR Generation ─────────────────────────────────────────
+document.getElementById("btn-generate-qr").addEventListener("click", generateQRCodes);
+
+async function generateQRCodes() {
+  const base = document.getElementById("base-url").value.trim().replace(/\/$/, "");
+  if (!base) { showToast("Enter your GitHub Pages URL first.", "error"); return; }
+
+  const container = document.getElementById("sticker-grid-container");
+  container.innerHTML = "<p class='text-muted'>Generating…</p>";
+
+  const grid = document.createElement("div");
+  grid.className = "sticker-grid";
+
+  // Victim stickers (player QR codes)
+  for (const player of PLAYERS) {
+    const url = base + "/play.html?player=" + player.id;
+    const card = document.createElement("div");
+    card.className = "sticker-card";
+    card.dataset.type = "victim";
+
+    const canvas = document.createElement("canvas");
+    await QRCode.toCanvas(canvas, url, { width: 140, margin: 1, color: { dark: "#000", light: "#fff" } });
+
+    const room = getRoomById(player.roomId);
+    card.innerHTML = `
+      <span class="sticker-type type-victim">🎯 VICTIM</span>
+    `;
+    card.insertBefore(canvas, card.firstChild);
+    card.innerHTML += `
+      <div class="sticker-name">${player.emoji} ${player.name}</div>
+      <div class="sticker-sub">${room ? room.name : player.roomId}</div>
+    `;
+    grid.appendChild(card);
+  }
+
+  // Room door codes
+  for (const room of ROOMS) {
+    const url = base + "/room.html?room=" + room.id;
+    const card = document.createElement("div");
+    card.className = "sticker-card";
+    card.dataset.type = "room";
+
+    const canvas = document.createElement("canvas");
+    await QRCode.toCanvas(canvas, url, { width: 140, margin: 1, color: { dark: "#003344", light: "#fff" } });
+
+    card.innerHTML = `<span class="sticker-type type-room">🚪 DOOR</span>`;
+    card.insertBefore(canvas, card.firstChild);
+    card.innerHTML += `
+      <div class="sticker-name">${room.name}</div>
+      <div class="sticker-sub">${room.floor} · $${room.min.toLocaleString()}–$${room.max.toLocaleString()}</div>
+    `;
+    grid.appendChild(card);
+  }
+
+  container.innerHTML = "";
+  container.appendChild(grid);
+  showToast("QR codes generated! Use print buttons above.", "success");
+}
+
+// Print buttons
+document.getElementById("btn-print-victims").addEventListener("click", () => {
+  document.querySelectorAll(".sticker-card").forEach(c => {
+    c.style.display = c.dataset.type === "victim" ? "" : "none";
+  });
+  window.print();
+  document.querySelectorAll(".sticker-card").forEach(c => c.style.display = "");
+});
+
+document.getElementById("btn-print-rooms").addEventListener("click", () => {
+  document.querySelectorAll(".sticker-card").forEach(c => {
+    c.style.display = c.dataset.type === "room" ? "" : "none";
+  });
+  window.print();
+  document.querySelectorAll(".sticker-card").forEach(c => c.style.display = "");
+});
+
+document.getElementById("btn-print-all").addEventListener("click", () => window.print());
+
+// ── Players table ──────────────────────────────────────────
+function renderPlayersTable() {
+  const el = document.getElementById("players-table");
+  el.innerHTML = PLAYERS.map(p => {
+    const room = getRoomById(p.roomId);
+    return `
+      <div class="card card-tight" style="margin-bottom:0.4rem;">
+        <div style="display:flex;align-items:center;gap:0.75rem;">
+          <span style="font-size:1.4rem;">${p.emoji}</span>
+          <div style="flex:1;">
+            <div style="font-weight:600;">${p.name}</div>
+            <div style="font-size:0.75rem;color:var(--muted);">${room ? room.name : p.roomId} · ${p.floor}</div>
+          </div>
+          <code style="font-size:0.65rem;color:var(--muted);">${p.id}</code>
+        </div>
+      </div>`;
+  }).join("");
+
+  // Also populate reset select
+  const sel = document.getElementById("reset-player-sel");
+  sel.innerHTML = '<option value="">— choose —</option>';
+  PLAYERS.forEach(p => {
+    const opt = document.createElement("option");
+    opt.value = p.id;
+    opt.textContent = p.emoji + " " + p.name;
+    sel.appendChild(opt);
+  });
+}
+
+// ── Rooms table ────────────────────────────────────────────
+function renderRoomsTable() {
+  const el = document.getElementById("rooms-table");
+  const byFloor = {};
+  ROOMS.forEach(r => {
+    if (!byFloor[r.floor]) byFloor[r.floor] = [];
+    byFloor[r.floor].push(r);
+  });
+  el.innerHTML = Object.entries(byFloor).map(([floor, rooms]) => `
+    <div class="section-label">${floor}</div>
+    ${rooms.map(r => `
+      <div class="card card-tight" style="margin-bottom:0.3rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-weight:600;font-size:0.9rem;">${r.name}</div>
+            <div style="font-size:0.72rem;color:var(--muted);">${r.type}</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="money" style="font-size:0.9rem;">$${r.min.toLocaleString()}–$${r.max.toLocaleString()}</div>
+          </div>
+        </div>
+      </div>`).join("")}
+  `).join("");
+}
+
+// ── Reset ──────────────────────────────────────────────────
+document.getElementById("btn-reset-game").addEventListener("click", async () => {
+  if (!confirm("Delete ALL heists and player scores? This cannot be undone.")) return;
+  await resetGame();
+  showToast("Game reset complete.", "success");
+});
+
+document.getElementById("btn-reset-player").addEventListener("click", async () => {
+  const id = document.getElementById("reset-player-sel").value;
+  if (!id) { showToast("Select a player first.", "error"); return; }
+  if (!confirm("Reset " + id + "? Their score and heist history will be deleted.")) return;
+  await resetPlayer(id);
+  showToast("Player reset.", "success");
+});
+
+// ── Init ───────────────────────────────────────────────────
+renderPlayersTable();
+renderRoomsTable();
+</script>
+</body>
+</html>

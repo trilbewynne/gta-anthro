@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Grand Theft Anthro — Leaderboard</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    /* TV-friendly overrides */
+    body { background: var(--night); }
+
+    .lb-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 1.25rem 1.25rem 0;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    #leaderboard-list {
+      max-width: 680px;
+      margin: 1rem auto 0;
+      padding: 0 1rem 2rem;
+    }
+
+    .lb-row { animation: rowPop 0.4s ease; }
+
+    @keyframes rowPop {
+      from { opacity: 0; transform: translateX(-8px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    .last-heist-bar {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .last-heist-card {
+      background: rgba(255,45,120,0.08);
+      border: 1px solid rgba(255,45,120,0.25);
+      padding: 0.6rem 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .last-heist-card strong { color: var(--white); }
+    .last-heist-card .loot-flash { color: var(--gold); font-family: var(--font-display); }
+
+    .live-dot {
+      width: 8px; height: 8px;
+      background: var(--success);
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 0.4rem;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--muted);
+    }
+
+    .empty-state .big-icon { font-size: 3.5rem; margin-bottom: 0.75rem; }
+  </style>
+</head>
+<body>
+
+<div class="logo-wrap" style="padding-bottom:0.5rem;">
+  <img src="logo.png" alt="Grand Theft Anthro" style="width:min(260px,70vw);"/>
+</div>
+
+<div class="lb-header">
+  <h2 style="font-size:1.3rem;">Criminal Rankings</h2>
+  <span style="font-size:0.78rem;color:var(--muted);">
+    <span class="live-dot"></span>Live
+  </span>
+</div>
+
+<div class="last-heist-bar">
+  <div id="last-heist" class="last-heist-card" style="display:none;"></div>
+</div>
+
+<div id="leaderboard-list">
+  <div class="empty-state">
+    <div class="big-icon">🏦</div>
+    <p>Waiting for the first heist…</p>
+  </div>
+</div>
+
+<div style="text-align:center;padding:1rem;">
+  <a href="index.html" class="btn btn-secondary btn-sm" style="display:inline-flex;width:auto;">← Join the game</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/data.js"></script>
+<script src="js/db.js"></script>
+<script>
+async function renderLeaderboard() {
+  const data = await getLeaderboard();
+  const list = document.getElementById("leaderboard-list");
+
+  if (!data.length) {
+    list.innerHTML = `
+      <div class="empty-state">
+        <div class="big-icon">🏦</div>
+        <p>Waiting for the first heist…</p>
+      </div>`;
+    return;
+  }
+
+  list.innerHTML = data.map((p, i) => {
+    const rank = i + 1;
+    const rankClass = rank <= 3 ? "rank-" + rank : "";
+    const medal = rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : rank + ".";
+    return `
+      <div class="lb-row ${rankClass}">
+        <div class="lb-rank">${medal}</div>
+        <div class="lb-name">
+          <span>${p.emoji || "🎭"}</span>
+          <span>${p.name}</span>
+        </div>
+        <div class="lb-loot">$${p.total_loot.toLocaleString()}</div>
+      </div>`;
+  }).join("");
+}
+
+async function renderLastHeist() {
+  const log = await getHeistLog(1);
+  const el = document.getElementById("last-heist");
+  if (!log.length) { el.style.display = "none"; return; }
+
+  const h = log[0];
+  const robber = getPlayerById(h.robber_id);
+  const victim = getPlayerById(h.victim_id);
+  const room = getRoomById(h.room_id);
+
+  el.style.display = "";
+  el.innerHTML = `
+    <strong>${robber ? robber.emoji + " " + robber.name : h.robber_id}</strong>
+    robbed <strong>${victim ? victim.name : h.victim_id}</strong> at
+    ${room ? room.name : h.room_id} —
+    <span class="loot-flash">+$${h.loot.toLocaleString()}</span>`;
+}
+
+// Initial load
+renderLeaderboard();
+renderLastHeist();
+
+// Real-time subscription
+subscribeLeaderboard(() => {
+  renderLeaderboard();
+  renderLastHeist();
+});
+
+// Also poll every 15s as a fallback
+setInterval(() => {
+  renderLeaderboard();
+  renderLastHeist();
+}, 15000);
+</script>
+</body>
+</html>

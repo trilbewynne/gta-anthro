@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+  <title>Grand Theft Anthro — Room</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<!--
+  This page is what players land on when they scan a DOOR QR code directly
+  with their phone's default camera app (outside the game scanner).
+
+  The game's built-in scanner handles door QR codes more elegantly,
+  but this page acts as a friendly fallback and deep-link handler.
+-->
+<div class="logo-wrap">
+  <img src="logo.png" alt="Grand Theft Anthro" style="width:min(220px,70vw);"/>
+</div>
+
+<div class="page text-center">
+  <div class="card" style="border-color:rgba(0,229,255,0.3);">
+    <div id="room-icon" style="font-size:2.5rem;margin-bottom:0.5rem;">🚪</div>
+    <h2 id="room-name" style="font-size:1.3rem;margin-bottom:0.4rem;">Loading…</h2>
+    <p id="room-floor" class="text-muted" style="margin-bottom:0.75rem;"></p>
+    <p class="text-muted" style="font-size:0.82rem;">
+      To rob this room, open the game, scan your victim's sticker first,
+      then use the in-game scanner to scan this door.
+    </p>
+  </div>
+
+  <a id="play-link" href="index.html" class="btn btn-primary mt-2" style="margin-top:1rem;text-decoration:none;">
+    Open the game
+  </a>
+</div>
+
+<script src="js/data.js"></script>
+<script>
+  const params = new URLSearchParams(location.search);
+  const roomId = params.get("room");
+  const room = getRoomById(roomId);
+
+  if (room) {
+    document.getElementById("room-name").textContent = room.name;
+    document.getElementById("room-floor").textContent = room.floor + " · " + room.type;
+    document.title = room.name + " — Grand Theft Anthro";
+  } else {
+    document.getElementById("room-name").textContent = "Unknown room";
+  }
+</script>
+</body>
+</html>

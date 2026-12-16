@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+  <title>Grand Theft Anthro — Play</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- ── WALLET BAR (sticky top) ───────────────────────────── -->
+<div class="wallet-bar">
+  <div class="player-info">
+    <span id="wallet-emoji">🎭</span>
+    <span id="wallet-name">Loading…</span>
+  </div>
+  <div class="wallet-amount" id="wallet-total">$0</div>
+</div>
+
+<!-- ── MAIN CONTENT ───────────────────────────────────────── -->
+<div class="page" style="padding-top:1.25rem;">
+
+  <div style="display:flex;gap:0.6rem;margin-bottom:1.25rem;">
+    <button class="btn btn-primary" id="btn-scan-victim" style="flex:1;">
+      🎯 Scan a Victim
+    </button>
+    <button class="btn btn-secondary" id="btn-scan-room" style="flex:1;">
+      🚪 Scan a Door
+    </button>
+  </div>
+
+  <!-- Pending target: filled after scanning a victim sticker -->
+  <div id="pending-panel" class="card" style="display:none;border-color:rgba(255,45,120,0.4);">
+    <div class="section-label" style="margin-top:0;">Active target</div>
+    <div style="display:flex;align-items:center;gap:0.75rem;">
+      <span id="pending-emoji" style="font-size:1.8rem;"></span>
+      <div>
+        <div id="pending-name" style="font-weight:700;"></div>
+        <div id="pending-room" style="font-size:0.82rem;color:var(--cyan);">Go to this location and scan the door</div>
+      </div>
+    </div>
+    <button class="btn btn-secondary mt-1" style="margin-top:0.75rem;" id="btn-clear-target">× Clear target</button>
+  </div>
+
+  <!-- Mission log -->
+  <div class="section-label">Your heist log</div>
+  <div id="heist-log">
+    <p class="text-muted text-center" style="padding:1.5rem 0;">No heists yet. Find a victim.</p>
+  </div>
+
+  <hr class="divider"/>
+  <div style="display:flex;gap:0.6rem;">
+    <a href="leaderboard.html" class="btn btn-secondary" style="flex:1;text-decoration:none;">📊 Leaderboard</a>
+    <a href="index.html" class="btn btn-secondary btn-sm" style="width:auto;padding:0.75rem 1rem;">← Switch player</a>
+  </div>
+</div>
+
+<!-- ── SCANNER OVERLAY ────────────────────────────────────── -->
+<div id="scanner-container" style="display:none;">
+  <div class="scanner-bar">
+    <button class="btn btn-secondary btn-sm" id="btn-close-scanner">✕ Cancel</button>
+    <span class="scanner-label" id="scanner-mode-label">Scanning victim…</span>
+  </div>
+  <div id="scanner-video-wrap">
+    <video id="scanner-video" playsinline muted autoplay></video>
+    <div class="scan-reticle"></div>
+  </div>
+  <div class="scanner-hint-bar" id="scanner-hint">
+    Point camera at a QR code
+  </div>
+</div>
+
+<!-- ── HEIST RESULT MODAL ─────────────────────────────────── -->
+<div class="modal-overlay" id="heist-modal">
+  <div class="modal-box">
+    <div class="modal-label" id="modal-label">Heist complete</div>
+    <div class="loot-amount" id="modal-loot"></div>
+    <div style="font-size:0.85rem;color:var(--muted);margin-bottom:0.25rem;" id="modal-room"></div>
+    <div class="modal-flavor" id="modal-flavor"></div>
+    <div style="font-size:0.82rem;color:var(--gold);margin-bottom:1.25rem;">
+      Total wallet: <span id="modal-total"></span>
+    </div>
+    <button class="btn btn-primary" id="btn-modal-close">Back to work</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<!-- QR scanning library -->
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/data.js"></script>
+<script src="js/db.js"></script>
+<script>
+// ── Toast ──────────────────────────────────────────────────
+const toastEl = document.getElementById("toast");
+let toastTimer;
+function showToast(msg, type = "") {
+  clearTimeout(toastTimer);
+  toastEl.textContent = msg;
+  toastEl.className = "show " + type;
+  toastTimer = setTimeout(() => toastEl.className = "", 3000);
+}
+
+// ── State ──────────────────────────────────────────────────
+const params = new URLSearchParams(location.search);
+const myId = params.get("player");
+let myState = null;
+let pendingVictim = null;  // { id, name, roomId, emoji }
+let scanMode = null;       // "victim" | "room"
+let scanning = false;
+let stream = null;
+let scanCanvas = document.createElement("canvas");
+let scanCtx = scanCanvas.getContext("2d");
+let scanRAF = null;
+
+// ── Init ──────────────────────────────────────────────────
+document.addEventListener("DOMContentLoaded", async () => {
+  if (!myId) { location.href = "index.html"; return; }
+
+  const me = getPlayerById(myId);
+  if (!me) { location.href = "index.html"; return; }
+
+  myState = await ensurePlayer(myId);
+
+  document.getElementById("wallet-emoji").textContent = me.emoji;
+  document.getElementById("wallet-name").textContent = me.name;
+  updateWalletDisplay(myState?.total_loot || 0);
+  loadHeistLog();
+
+  // Restore pending victim from sessionStorage
+  const saved = sessionStorage.getItem("gta_pending_" + myId);
+  if (saved) {
+    pendingVictim = JSON.parse(saved);
+    showPendingPanel();
+  }
+});
+
+function updateWalletDisplay(amount) {
+  document.getElementById("wallet-total").textContent =
+    "$" + amount.toLocaleString();
+}
+
+// ── Heist log ──────────────────────────────────────────────
+async function loadHeistLog() {
+  const history = await getRobberHistory(myId);
+  const logEl = document.getElementById("heist-log");
+
+  if (!history.length) {
+    logEl.innerHTML = '<p class="text-muted text-center" style="padding:1.5rem 0;">No heists yet. Find a victim.</p>';
+    return;
+  }
+
+  logEl.innerHTML = history.map(h => {
+    const room = getRoomById(h.room_id);
+    const victim = getPlayerById(h.victim_id);
+    return `
+      <div class="card card-tight" style="margin-bottom:0.4rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-weight:600;font-size:0.95rem;">
+              ${victim ? victim.emoji + " " + victim.name : h.victim_id}
+            </div>
+            <div style="font-size:0.78rem;color:var(--muted);">
+              ${room ? room.name : h.room_id}
+            </div>
+          </div>
+          <div class="money" style="font-size:1.1rem;">+$${h.loot.toLocaleString()}</div>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+// ── Pending panel ──────────────────────────────────────────
+function showPendingPanel() {
+  if (!pendingVictim) return;
+  const room = getRoomById(pendingVictim.roomId);
+  document.getElementById("pending-emoji").textContent = pendingVictim.emoji;
+  document.getElementById("pending-name").textContent = pendingVictim.name;
+  document.getElementById("pending-room").textContent = room ? "→ " + room.name : "→ " + pendingVictim.roomId;
+  document.getElementById("pending-panel").style.display = "";
+}
+
+document.getElementById("btn-clear-target").addEventListener("click", () => {
+  pendingVictim = null;
+  sessionStorage.removeItem("gta_pending_" + myId);
+  document.getElementById("pending-panel").style.display = "none";
+});
+
+// ── Scanner ────────────────────────────────────────────────
+document.getElementById("btn-scan-victim").addEventListener("click", () => openScanner("victim"));
+document.getElementById("btn-scan-room").addEventListener("click", () => openScanner("room"));
+document.getElementById("btn-close-scanner").addEventListener("click", closeScanner);
+
+async function openScanner(mode) {
+  scanMode = mode;
+  document.getElementById("scanner-mode-label").textContent =
+    mode === "victim" ? "Scan a victim's sticker" : "Scan a door code";
+  document.getElementById("scanner-container").style.display = "flex";
+  document.getElementById("scanner-container").style.flexDirection = "column";
+
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } }
+    });
+    const video = document.getElementById("scanner-video");
+    video.srcObject = stream;
+    await video.play();
+    scanning = true;
+    requestAnimationFrame(scanFrame);
+  } catch (e) {
+    showToast("Camera access denied. Check browser permissions.", "error");
+    closeScanner();
+  }
+}
+
+function closeScanner() {
+  scanning = false;
+  cancelAnimationFrame(scanRAF);
+  if (stream) {
+    stream.getTracks().forEach(t => t.stop());
+    stream = null;
+  }
+  document.getElementById("scanner-container").style.display = "none";
+}
+
+function scanFrame() {
+  if (!scanning) return;
+  const video = document.getElementById("scanner-video");
+  if (video.readyState === video.HAVE_ENOUGH_DATA) {
+    scanCanvas.width  = video.videoWidth;
+    scanCanvas.height = video.videoHeight;
+    scanCtx.drawImage(video, 0, 0);
+    const imgData = scanCtx.getImageData(0, 0, scanCanvas.width, scanCanvas.height);
+    const code = jsQR(imgData.data, imgData.width, imgData.height, { inversionAttempts: "dontInvert" });
+    if (code) {
+      scanning = false;
+      closeScanner();
+      handleQR(code.data);
+      return;
+    }
+  }
+  scanRAF = requestAnimationFrame(scanFrame);
+}
+
+// ── QR handler ─────────────────────────────────────────────
+async function handleQR(raw) {
+  // QR codes encode a URL like: https://yoursite.com/play.html?player=player_masco
+  // or for rooms:               https://yoursite.com/room.html?room=H201
+  // We parse the meaningful param out of the URL.
+
+  let url;
+  try { url = new URL(raw); } catch { showToast("Invalid QR code.", "error"); return; }
+
+  const playerParam = url.searchParams.get("player");
+  const roomParam   = url.searchParams.get("room");
+
+  if (scanMode === "victim") {
+    if (!playerParam) { showToast("That's a door code — scan a victim sticker.", "error"); return; }
+    if (playerParam === myId) { showToast("You can't rob yourself… yet.", "error"); return; }
+    const victim = getPlayerById(playerParam);
+    if (!victim) { showToast("Unknown player.", "error"); return; }
+
+    // Set pending victim
+    pendingVictim = victim;
+    sessionStorage.setItem("gta_pending_" + myId, JSON.stringify(victim));
+    showPendingPanel();
+    showToast("Target acquired: " + victim.name + ". Now go to their office!", "success");
+
+  } else if (scanMode === "room") {
+    if (!roomParam) { showToast("That's a victim sticker — scan a door first.", "error"); return; }
+    if (!pendingVictim) { showToast("Scan a victim's sticker first.", "error"); return; }
+
+    // Validate the room matches the pending victim's office
+    if (roomParam !== pendingVictim.roomId) {
+      const correctRoom = getRoomById(pendingVictim.roomId);
+      showToast("Wrong room! Head to " + (correctRoom?.name || pendingVictim.roomId), "error");
+      return;
+    }
+
+    // Execute the heist
+    document.getElementById("scanner-hint").textContent = "Processing heist…";
+    const result = await attemptHeist(myId, pendingVictim.id, roomParam);
+
+    if (result.alreadyRobbed) {
+      showToast("You already robbed " + pendingVictim.name + ".", "error");
+      pendingVictim = null;
+      sessionStorage.removeItem("gta_pending_" + myId);
+      document.getElementById("pending-panel").style.display = "none";
+      return;
+    }
+
+    if (!result.success) {
+      showToast("Heist failed: " + result.error, "error");
+      return;
+    }
+
+    // Clear pending
+    const victimName = pendingVictim.name;
+    const roomName = getRoomById(roomParam)?.name || roomParam;
+    pendingVictim = null;
+    sessionStorage.removeItem("gta_pending_" + myId);
+    document.getElementById("pending-panel").style.display = "none";
+
+    // Show result modal
+    document.getElementById("modal-label").textContent = victimName + " — ROBBED";
+    document.getElementById("modal-loot").textContent = "+$" + result.loot.toLocaleString();
+    document.getElementById("modal-room").textContent = roomName;
+    document.getElementById("modal-flavor").textContent = result.flavor;
+    document.getElementById("modal-total").textContent = "$" + result.newTotal.toLocaleString();
+    document.getElementById("heist-modal").classList.add("open");
+
+    updateWalletDisplay(result.newTotal);
+    loadHeistLog();
+  }
+}
+
+document.getElementById("btn-modal-close").addEventListener("click", () => {
+  document.getElementById("heist-modal").classList.remove("open");
+});
+</script>
+</body>
+</html>

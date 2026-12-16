@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+  <title>Grand Theft Anthro</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<div class="logo-wrap">
+  <img src="logo.png" alt="Grand Theft Anthro"/>
+</div>
+
+<div class="page">
+  <div class="card text-center" style="border-color:rgba(255,45,120,0.3);padding:1.5rem 1.25rem 1rem;">
+    <p style="font-size:0.8rem;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.3rem;">Welcome to</p>
+    <h1 style="font-size:1.6rem;margin-bottom:0.5rem;">Haskell Hall Heist Night</h1>
+    <p class="text-muted">Select your identity to begin your criminal career.</p>
+  </div>
+
+  <div class="section-label">Who are you?</div>
+
+  <div class="input-group">
+    <label for="player-select">Select your name</label>
+    <select id="player-select">
+      <option value="">— choose your alias —</option>
+    </select>
+  </div>
+
+  <div id="player-preview" class="card card-tight" style="display:none;border-color:rgba(0,229,255,0.2);">
+    <div style="display:flex;align-items:center;gap:0.75rem;">
+      <span id="preview-emoji" style="font-size:1.8rem;"></span>
+      <div>
+        <div id="preview-name" style="font-weight:700;font-size:1rem;"></div>
+        <div id="preview-room" style="font-size:0.8rem;color:var(--muted);"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-2">
+    <button class="btn btn-primary" id="btn-enter" disabled>Enter the game</button>
+  </div>
+
+  <hr class="divider"/>
+
+  <div class="text-center">
+    <a href="leaderboard.html" class="btn btn-secondary btn-sm" style="display:inline-flex;width:auto;">
+      📊 Live Leaderboard
+    </a>
+  </div>
+
+  <p class="text-muted text-center mt-2" style="font-size:0.75rem;">
+    Show this screen on a TV or laptop to see rankings update in real time.
+  </p>
+</div>
+
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/data.js"></script>
+<script src="js/db.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const sel = document.getElementById("player-select");
+  const btn = document.getElementById("btn-enter");
+  const preview = document.getElementById("player-preview");
+
+  // Populate dropdown
+  PLAYERS.forEach(p => {
+    const opt = document.createElement("option");
+    opt.value = p.id;
+    opt.textContent = p.emoji + " " + p.name;
+    sel.appendChild(opt);
+  });
+
+  sel.addEventListener("change", () => {
+    const p = getPlayerById(sel.value);
+    if (p) {
+      const room = getRoomById(p.roomId);
+      document.getElementById("preview-emoji").textContent = p.emoji;
+      document.getElementById("preview-name").textContent = p.name;
+      document.getElementById("preview-room").textContent = room ? room.name : p.roomId;
+      preview.style.display = "";
+      btn.disabled = false;
+    } else {
+      preview.style.display = "none";
+      btn.disabled = true;
+    }
+  });
+
+  btn.addEventListener("click", async () => {
+    const id = sel.value;
+    if (!id) return;
+    btn.textContent = "Loading…";
+    btn.disabled = true;
+    await ensurePlayer(id);
+    window.location.href = "play.html?player=" + id;
+  });
+});
+</script>
+</body>
+</html>
