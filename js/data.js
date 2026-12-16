@@ -70,7 +70,7 @@ const ROOMS = [
   { id: "H223",  name: "H 223 — Visiting Office",          floor: "Second Floor", type: "Office",   min: 500,   max: 3000  },
   { id: "H224",  name: "H 224 — Visiting Office",          floor: "Second Floor", type: "Office",   min: 500,   max: 3000  },
   { id: "H227",  name: "H 227 — Li Office",                floor: "Second Floor", type: "Office",   min: 2000,  max: 9000  },
-  { id: "H236",  name: "H 236 — Quiet Space",              floor: "Second Floor", type: "Office",   min: 100,   max: 800   },
+  { id: "H236",  name: "H 236 — Quiet Space",              floor: "Second Floor", type: "Office",   min: 15000,   max: 30000   },
   { id: "H237",  name: "H 237 — Gal Office",               floor: "Second Floor", type: "Office",   min: 2000,  max: 9000  },
   { id: "H238",  name: "H 238 — Agrama Office",            floor: "Second Floor", type: "Office",   min: 2000,  max: 9000  },
 
