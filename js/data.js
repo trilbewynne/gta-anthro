@@ -28,7 +28,7 @@ const ROOMS = [
   { id: "H006",  name: "H 006 — Newman Lab",               floor: "Basement",    type: "Lab",       min: 800,   max: 3500  },
   { id: "H006A", name: "H 006A — Newman Lab Annex",        floor: "Basement",    type: "Lab",       min: 300,   max: 1500  },
   { id: "H016",  name: "H 016 — Dietler Lab 2",            floor: "Basement",    type: "Lab",       min: 900,   max: 4000  },
-  { id: "H027",  name: "H 027 — Physical Anthro Lab",      floor: "Basement",    type: "Lab",       min: 2000,  max: 8000  },
+  { id: "H027",  name: "H 027 — Physical Anthro Lab",      floor: "Basement",    type: "Lab",       min: 2000,  max: 80000  },
 
   // FIRST FLOOR
   { id: "H101",  name: "H 101 — Registrar Classroom",      floor: "First Floor", type: "Classroom", min: 500,   max: 3000  },
