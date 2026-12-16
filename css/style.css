@@ -439,23 +439,36 @@ p {
 /* ── QR sticker print page ───────────────────────────────── */
 
 @media print {
-  body { background: #fff; color: #000; }
-  .no-print { display: none !important; }
+  * { visibility: hidden; }
+  #sticker-grid-container,
+  #sticker-grid-container * { visibility: visible; }
+  #sticker-grid-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+  }
+  body { background: #fff !important; }
   .sticker-grid {
-    display: grid;
+    display: grid !important;
     grid-template-columns: repeat(3, 1fr);
     gap: 0.5rem;
     padding: 0.5rem;
   }
   .sticker-card {
-    border: 1px dashed #999;
+    background: #fff !important;
+    border: 1px dashed #999 !important;
     padding: 0.75rem;
     text-align: center;
     page-break-inside: avoid;
+    break-inside: avoid;
   }
-  .sticker-card img { width: 120px; height: 120px; }
-  .sticker-card .sticker-name { font-size: 0.8rem; font-weight: bold; margin-top: 0.3rem; }
-  .sticker-card .sticker-sub { font-size: 0.65rem; color: #555; }
+  .sticker-card img,
+  .sticker-card canvas,
+  .sticker-card table { width: 120px !important; height: 120px !important; }
+  .sticker-name { font-size: 0.8rem; font-weight: bold; margin-top: 0.3rem; color: #000 !important; }
+  .sticker-sub  { font-size: 0.65rem; color: #555 !important; }
+  .type-victim  { background: #ffe0ee !important; color: #a00040 !important; }
+  .type-room    { background: #e0f7ff !important; color: #005577 !important; }
 }
 
 /* ── Utility ─────────────────────────────────────────────── */
