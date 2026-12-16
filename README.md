@@ -1,7 +1,7 @@
 # Grand Theft Anthro 🏦
-### Live AR Heist Game — UChicago Anthropology, Haskell Hall
+### A live location-based heist game at UChicago Anthropology in Haskell Hall
 
-A mobile web heist game for the departmental holiday party. Players wear victim QR stickers and roam Haskell Hall. Scan a victim's sticker to get their office location, then walk there and scan the door to rob them. Loot is randomized. Everyone competes on a live leaderboard.
+A mobile  heist game for the department's 2027 Winter Party. Players wear QR stickers and roam Haskell Hall. Scan a target's sticker to get their stash location, then hit the stash and make your getaway. You'll have to hustle to win. Everyone competes on a live leaderboard.
 
 **No app download.** Players open a link on their phone.
 
@@ -10,9 +10,9 @@ A mobile web heist game for the departmental holiday party. Players wear victim 
 ## How the game works
 
 ```
-1. Each player wears a printed QR sticker on their shirt
-2. Player A scans Player B's sticker  →  learns B's office location
-3. Player A walks to that office and scans the door QR code
+1. Each player wears a QR sticker
+2. Player A scans Player B's sticker  →  learns B's stash location
+3. Player A walks to that stash and scans the door's QR code
 4. Random loot drops into Player A's wallet ($500–$20,000 depending on the room)
 5. Player A cannot rob Player B again (but Player C still can)
 6. The leaderboard updates in real time for everyone
@@ -194,5 +194,5 @@ No server required beyond Supabase. All game logic runs in the browser.
 
 ---
 
-*Grand Theft Anthro — UChicago Department of Anthropology Holiday Party*
-*Stay criminal, stay curious.*
+*GRAND THEFT ANTHRO at UChicago Anthropology's Winter Party:*
+*Having this much fun should be illegal.*
