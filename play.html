@@ -155,7 +155,9 @@ function updateWalletDisplay(amount) {
 
 // ── Heist log ──────────────────────────────────────────────
 async function loadHeistLog() {
+  console.log("loadHeistLog called for:", myId);
   const history = await getRobberHistory(myId);
+  console.log("heist history result:", history);
   const logEl = document.getElementById("heist-log");
 
   if (!history || !history.length) {
