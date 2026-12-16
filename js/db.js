@@ -106,12 +106,13 @@ async function attemptHeist(robberId, victimId, roomId) {
   const db = getClient();
 
   // Check if this robber already robbed this victim
-  const { data: prior } = await db
+  const { data: prior, error: priorError } = await db
     .from("heists")
     .select("id")
     .eq("robber_id", robberId)
     .eq("victim_id", victimId)
     .limit(1);
+  console.log("prior check:", prior, "error:", priorError);
 
   if (prior && prior.length > 0) {
     return { success: false, alreadyRobbed: true, error: "You already robbed this mark." };
@@ -121,13 +122,14 @@ async function attemptHeist(robberId, victimId, roomId) {
   const flavor = randomFlavor();
 
   // Record the heist in Supabase
-  await db.from("heists").insert({
+  const { error: insertError } = await db.from("heists").insert({
     robber_id: robberId,
     victim_id: victimId,
     room_id: roomId,
     loot,
     flavor
   });
+  console.log("heist insert error:", insertError);
 
   // Also save locally as fallback for the heist log display
   saveLocalHeist(robberId, {
