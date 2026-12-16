@@ -72,10 +72,10 @@ async function ensurePlayer(playerId) {
   if (!player) return null;
 
   const db = getClient();
-  const { data } = await db.from("players").select("*").eq("id", playerId).single();
+  // Use .maybeSingle() instead of .single() to avoid 406 when row doesn't exist
+  const { data } = await db.from("players").select("*").eq("id", playerId).maybeSingle();
 
   if (!data) {
-    // First time this player joins — insert them
     await db.from("players").insert({
       id: playerId,
       name: player.name,
@@ -88,7 +88,7 @@ async function ensurePlayer(playerId) {
 
 async function getPlayerState(playerId) {
   const db = getClient();
-  const { data } = await db.from("players").select("*").eq("id", playerId).single();
+  const { data } = await db.from("players").select("*").eq("id", playerId).maybeSingle();
   return data;
 }
 
