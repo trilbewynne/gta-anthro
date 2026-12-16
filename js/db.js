@@ -48,8 +48,8 @@
  */
 
 // ── ⚠️ FILL THESE IN AFTER CREATING YOUR SUPABASE PROJECT ───────────────────
-const SUPABASE_URL      = "https://azysqctsqwkxbtnuaqky.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_pbFWH7ZVAvB644wQbzcVhw_KFL0mkke";
+const SUPABASE_URL      = "https://YOUR_PROJECT.supabase.co";
+const SUPABASE_ANON_KEY = "YOUR_ANON_KEY_HERE";
 // ─────────────────────────────────────────────────────────────────────────────
 
 // Supabase JS client (loaded via CDN in each HTML file)
@@ -57,7 +57,10 @@ let _supabase = null;
 
 function getClient() {
   if (!_supabase) {
-    _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const { createClient } = supabase;
+    _supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      auth: { persistSession: false }
+    });
   }
   return _supabase;
 }
