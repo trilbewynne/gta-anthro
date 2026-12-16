@@ -131,8 +131,14 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   document.getElementById("wallet-emoji").textContent = me.emoji;
   document.getElementById("wallet-name").textContent = me.name;
-  updateWalletDisplay(myState?.total_loot || 0);
+  // Get fresh state from Supabase (not just the ensurePlayer result)
+  const freshState = await getPlayerState(myId);
+  updateWalletDisplay(freshState?.total_loot || myState?.total_loot || 0);
+
+  // Load heist log, then retry once after a short delay in case
+  // Supabase connection wasn't ready on first call
   loadHeistLog();
+  setTimeout(loadHeistLog, 1500);
 
   // Restore pending target from sessionStorage
   const saved = sessionStorage.getItem("gta_pending_" + myId);
