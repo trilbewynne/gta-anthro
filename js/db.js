@@ -48,8 +48,8 @@
  */
 
 // ── ⚠️ FILL THESE IN AFTER CREATING YOUR SUPABASE PROJECT ───────────────────
-const SUPABASE_URL      = "https://YOUR_PROJECT.supabase.co";
-const SUPABASE_ANON_KEY = "YOUR_ANON_KEY_HERE";
+const SUPABASE_URL      = "https://azysqctsqwkxbtnuaqky.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_pbFWH7ZVAvB644wQbzcVhw_KFL0mkke";
 // ─────────────────────────────────────────────────────────────────────────────
 
 // Supabase JS client (loaded via CDN in each HTML file)
