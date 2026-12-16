@@ -79,8 +79,13 @@ document.addEventListener("DOMContentLoaded", () => {
     sel.dispatchEvent(new Event("change"));
   }
 
-  // Populate dropdown
-  PLAYERS.forEach(p => {
+  // Populate dropdown sorted alphabetically by last name
+  const sorted = [...PLAYERS].sort((a, b) => {
+    const lastA = a.name.trim().split(" ").pop().toLowerCase();
+    const lastB = b.name.trim().split(" ").pop().toLowerCase();
+    return lastA.localeCompare(lastB);
+  });
+  sorted.forEach(p => {
     const opt = document.createElement("option");
     opt.value = p.id;
     opt.textContent = p.emoji + " " + p.name;
