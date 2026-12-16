@@ -37,7 +37,7 @@ const ROOMS = [
   { id: "H109",  name: "H 109 — Admin Office",             floor: "First Floor", type: "Office",    min: 400,   max: 2000  },
   { id: "H112",  name: "H 112 — Faculty Affairs (Trilbe!)",floor: "First Floor", type: "Office",    min: 5000,  max: 20000 },
   { id: "H115",  name: "H 115 — Copy Room",                floor: "First Floor", type: "Office",    min: 50,    max: 400   },
-  { id: "H116",  name: "H 116 — Department Chair",         floor: "First Floor", type: "Office",    min: 3000,  max: 12000 },
+  { id: "H116",  name: "H 116 — Department Chair",         floor: "First Floor", type: "Office",    min: 30000,  max: 42000 },
   { id: "H119",  name: "H 119 — Student Affairs",          floor: "First Floor", type: "Office",    min: 400,   max: 2000  },
   { id: "H125",  name: "H 125 — Carr Office",              floor: "First Floor", type: "Office",    min: 1500,  max: 7000  },
   { id: "H131",  name: "H 131 — Dietler Office",           floor: "First Floor", type: "Office",    min: 1500,  max: 7000  },
@@ -75,7 +75,7 @@ const ROOMS = [
   { id: "H238",  name: "H 238 — Agrama Office",            floor: "Second Floor", type: "Office",   min: 2000,  max: 9000  },
 
   // THIRD FLOOR
-  { id: "H301",  name: "H 301 — Linguistic Anthro Lab",    floor: "Third Floor",  type: "Lab",      min: 1500,  max: 6000  },
+  { id: "H301",  name: "H 301 — Linguistic Anthro Lab",    floor: "Third Floor",  type: "Lab",      min: 20000,  max: 30000  },
   { id: "H302",  name: "H 302 — Linguistic Anthro Lab 2",  floor: "Third Floor",  type: "Lab",      min: 1500,  max: 6000  },
   { id: "H306",  name: "H 306 — Media Lab",                floor: "Third Floor",  type: "Lab",      min: 2000,  max: 8000  },
   { id: "H312",  name: "H 312 — Media Lab / Classroom",    floor: "Third Floor",  type: "Lab",      min: 2000,  max: 8000  },
