@@ -244,24 +244,57 @@ function generateQRCodes() {
   showToast("QR codes generated! Use print buttons above.", "success");
 }
 
-// Print buttons
-document.getElementById("btn-print-victims").addEventListener("click", () => {
-  document.querySelectorAll(".sticker-card").forEach(c => {
-    c.style.display = c.dataset.type === "victim" ? "" : "none";
-  });
-  window.print();
-  document.querySelectorAll(".sticker-card").forEach(c => c.style.display = "");
-});
+// Print buttons — open a clean white print page in a new tab
+function openPrintPage(filterType) {
+  const cards = document.querySelectorAll(".sticker-card");
+  if (!cards.length) { showToast("Generate QR codes first.", "error"); return; }
 
-document.getElementById("btn-print-rooms").addEventListener("click", () => {
-  document.querySelectorAll(".sticker-card").forEach(c => {
-    c.style.display = c.dataset.type === "room" ? "" : "none";
-  });
-  window.print();
-  document.querySelectorAll(".sticker-card").forEach(c => c.style.display = "");
-});
+  let html = `<!DOCTYPE html><html><head><meta charset="UTF-8">
+  <title>Grand Theft Anthro — Print</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #fff; font-family: Arial, sans-serif; padding: 0.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+    .card { border: 1px dashed #aaa; padding: 0.6rem; text-align: center; break-inside: avoid; page-break-inside: avoid; }
+    .card img { width: 130px; height: 130px; display: block; margin: 0 auto; }
+    .label { font-size: 8pt; font-weight: bold; padding: 2px 5px; display: inline-block; margin-bottom: 4px; border-radius: 2px; }
+    .victim { background: #ffe0ee; color: #800000; }
+    .room   { background: #e0f7ff; color: #004466; }
+    .name { font-size: 9pt; font-weight: bold; margin-top: 4px; }
+    .sub  { font-size: 7pt; color: #555; margin-top: 2px; }
+    @media print { body { padding: 0; } }
+  </style></head><body><div class="grid">`;
 
-document.getElementById("btn-print-all").addEventListener("click", () => window.print());
+  cards.forEach(card => {
+    if (filterType && card.dataset.type !== filterType) return;
+    const type = card.dataset.type;
+    const labelEl = card.querySelector(".sticker-type");
+    const nameEl  = card.querySelector(".sticker-name");
+    const subEl   = card.querySelector(".sticker-sub");
+    // Extract the QR code image — qrcodejs renders an <img> inside a div
+    const img = card.querySelector("img");
+    if (!img) return;
+    const labelText = labelEl ? labelEl.textContent : "";
+    const nameText  = nameEl  ? nameEl.textContent  : "";
+    const subText   = subEl   ? subEl.textContent   : "";
+    html += `<div class="card">
+      <div class="label ${type}">${labelText}</div>
+      <img src="${img.src}" width="130" height="130"/>
+      <div class="name">${nameText}</div>
+      <div class="sub">${subText}</div>
+    </div>`;
+  });
+
+  html += `</div><script>window.onload=()=>window.print();<\/script></body></html>`;
+
+  const win = window.open("", "_blank");
+  win.document.write(html);
+  win.document.close();
+}
+
+document.getElementById("btn-print-victims").addEventListener("click", () => openPrintPage("victim"));
+document.getElementById("btn-print-rooms").addEventListener("click",   () => openPrintPage("room"));
+document.getElementById("btn-print-all").addEventListener("click",     () => openPrintPage(null));
 
 // ── Players table ──────────────────────────────────────────
 function renderPlayersTable() {
