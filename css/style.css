@@ -15,7 +15,7 @@
 /* Pricedown (GTA font) via CDN */
 @font-face {
   font-family: 'Pricedown';
-  src: url('https://cdn.jsdelivr.net/gh/nicktindall/cycler@master/fonts/Pricedown.ttf') format('truetype');
+  src: url('https://cdn.jsdelivr.net/gh/kaelri/pricedown@main/Pricedown.otf') format('opentype');
   font-display: swap;
 }
 
