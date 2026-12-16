@@ -48,8 +48,8 @@
  */
 
 // ── ⚠️ FILL THESE IN AFTER CREATING YOUR SUPABASE PROJECT ───────────────────
-const SUPABASE_URL      = "https://YOUR_PROJECT.supabase.co";
-const SUPABASE_ANON_KEY = "YOUR_ANON_KEY_HERE";
+const SUPABASE_URL      = "https://azysqctsqwkxbtnuaqky.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF6eXNxY3RzcXdreGJ0bnVhcWt5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczNzcxMDcsImV4cCI6MjExMjk1MzEwN30.JHftR-gN9JDBR_LW05_EwzjF5-_2qECKVb1Ja8gemNI";
 // ─────────────────────────────────────────────────────────────────────────────
 
 // Supabase JS client (loaded via CDN in each HTML file)
