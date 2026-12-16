@@ -132,7 +132,7 @@
 <div id="toast"></div>
 
 <!-- QR code generation library -->
-<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/data.js"></script>
 <script src="js/db.js"></script>
@@ -158,7 +158,21 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
 // ── QR Generation ─────────────────────────────────────────
 document.getElementById("btn-generate-qr").addEventListener("click", generateQRCodes);
 
-async function generateQRCodes() {
+function makeQRDiv(url, colorDark) {
+  const wrap = document.createElement("div");
+  wrap.style.cssText = "width:140px;height:140px;margin:0 auto;";
+  new QRCode(wrap, {
+    text: url,
+    width: 140,
+    height: 140,
+    colorDark: colorDark || "#000000",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.M
+  });
+  return wrap;
+}
+
+function generateQRCodes() {
   const base = document.getElementById("base-url").value.trim().replace(/\/$/, "");
   if (!base) { showToast("Enter your GitHub Pages URL first.", "error"); return; }
 
@@ -175,18 +189,25 @@ async function generateQRCodes() {
     card.className = "sticker-card";
     card.dataset.type = "victim";
 
-    const canvas = document.createElement("canvas");
-    await QRCode.toCanvas(canvas, url, { width: 140, margin: 1, color: { dark: "#000", light: "#fff" } });
-
     const room = getRoomById(player.roomId);
-    card.innerHTML = `
-      <span class="sticker-type type-victim">🎯 VICTIM</span>
-    `;
-    card.insertBefore(canvas, card.firstChild);
-    card.innerHTML += `
-      <div class="sticker-name">${player.emoji} ${player.name}</div>
-      <div class="sticker-sub">${room ? room.name : player.roomId}</div>
-    `;
+    const qrDiv = makeQRDiv(url, "#000000");
+
+    const label = document.createElement("span");
+    label.className = "sticker-type type-victim";
+    label.textContent = "🎯 VICTIM";
+
+    const name = document.createElement("div");
+    name.className = "sticker-name";
+    name.textContent = player.emoji + " " + player.name;
+
+    const sub = document.createElement("div");
+    sub.className = "sticker-sub";
+    sub.textContent = room ? room.name : player.roomId;
+
+    card.appendChild(label);
+    card.appendChild(qrDiv);
+    card.appendChild(name);
+    card.appendChild(sub);
     grid.appendChild(card);
   }
 
@@ -197,15 +218,24 @@ async function generateQRCodes() {
     card.className = "sticker-card";
     card.dataset.type = "room";
 
-    const canvas = document.createElement("canvas");
-    await QRCode.toCanvas(canvas, url, { width: 140, margin: 1, color: { dark: "#003344", light: "#fff" } });
+    const qrDiv = makeQRDiv(url, "#003344");
 
-    card.innerHTML = `<span class="sticker-type type-room">🚪 DOOR</span>`;
-    card.insertBefore(canvas, card.firstChild);
-    card.innerHTML += `
-      <div class="sticker-name">${room.name}</div>
-      <div class="sticker-sub">${room.floor} · $${room.min.toLocaleString()}–$${room.max.toLocaleString()}</div>
-    `;
+    const label = document.createElement("span");
+    label.className = "sticker-type type-room";
+    label.textContent = "🚪 DOOR";
+
+    const name = document.createElement("div");
+    name.className = "sticker-name";
+    name.textContent = room.name;
+
+    const sub = document.createElement("div");
+    sub.className = "sticker-sub";
+    sub.textContent = room.floor + " · $" + room.min.toLocaleString() + "–$" + room.max.toLocaleString();
+
+    card.appendChild(label);
+    card.appendChild(qrDiv);
+    card.appendChild(name);
+    card.appendChild(sub);
     grid.appendChild(card);
   }
 
