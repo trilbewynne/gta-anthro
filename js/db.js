@@ -120,13 +120,23 @@ async function attemptHeist(robberId, victimId, roomId) {
   const loot = rollLoot(roomId);
   const flavor = randomFlavor();
 
-  // Record the heist
+  // Record the heist in Supabase
   await db.from("heists").insert({
     robber_id: robberId,
     victim_id: victimId,
     room_id: roomId,
     loot,
     flavor
+  });
+
+  // Also save locally as fallback for the heist log display
+  saveLocalHeist(robberId, {
+    robber_id: robberId,
+    victim_id: victimId,
+    room_id: roomId,
+    loot,
+    flavor,
+    created_at: new Date().toISOString()
   });
 
   // Add loot to robber's total
@@ -170,7 +180,33 @@ async function getRobberHistory(robberId) {
     .eq("robber_id", robberId)
     .order("created_at", { ascending: false });
   console.log("getRobberHistory:", robberId, "data:", data, "error:", error);
-  return data || [];
+
+  // If Supabase read fails, fall back to locally cached heists
+  if (error || !data) {
+    const cached = getLocalHeists(robberId);
+    console.log("Using local heist cache:", cached);
+    return cached;
+  }
+  return data;
+}
+
+// ── Local heist cache (fallback when Supabase reads are blocked) ──────────────
+
+function getLocalHeists(robberId) {
+  try {
+    const key = "gta_heists_" + robberId;
+    const stored = localStorage.getItem(key);
+    return stored ? JSON.parse(stored) : [];
+  } catch (e) { return []; }
+}
+
+function saveLocalHeist(robberId, heistData) {
+  try {
+    const key = "gta_heists_" + robberId;
+    const existing = getLocalHeists(robberId);
+    existing.unshift(heistData); // add to front (newest first)
+    localStorage.setItem(key, JSON.stringify(existing.slice(0, 50))); // keep last 50
+  } catch (e) {}
 }
 
 // ── Admin ─────────────────────────────────────────────────────────────────────
