@@ -5,6 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
   <title>Grand Theft Anthro — Play</title>
   <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    /* Queue panel styles */
+    .queue-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 0.75rem;
+      background: #0a1520;
+      border: 1px solid rgba(0,229,255,0.15);
+      border-radius: 2px;
+      margin-bottom: 0.4rem;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .queue-item:hover { border-color: rgba(255,45,120,0.5); }
+    .queue-item.selected { border-color: var(--pink); background: rgba(255,45,120,0.08); }
+    .queue-item-emoji { font-size: 1.3rem; flex-shrink: 0; }
+    .queue-item-info { flex: 1; min-width: 0; }
+    .queue-item-name { font-weight: 600; font-size: 0.9rem; }
+    .queue-item-room { font-size: 0.72rem; color: var(--cyan); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .queue-item-remove { font-size: 0.75rem; color: var(--muted); cursor: pointer; padding: 0.2rem 0.4rem; flex-shrink: 0; }
+    .queue-item-remove:hover { color: var(--danger); }
+    .queue-hint { font-size: 0.72rem; color: var(--muted); margin-top: 0.4rem; font-style: italic; }
+  </style>
 </head>
 <body>
 
@@ -29,17 +53,12 @@
     </button>
   </div>
 
-  <!-- Pending target: filled after scanning a target sticker -->
-  <div id="pending-panel" class="card" style="display:none;border-color:rgba(255,45,120,0.4);">
-    <div class="section-label" style="margin-top:0;">Active target</div>
-    <div style="display:flex;align-items:center;gap:0.75rem;">
-      <span id="pending-emoji" style="font-size:1.8rem;"></span>
-      <div>
-        <div id="pending-name" style="font-weight:700;"></div>
-        <div id="pending-room" style="font-size:0.82rem;color:var(--cyan);">Go to this location and scan the stash</div>
-      </div>
-    </div>
-    <button class="btn btn-secondary mt-1" style="margin-top:0.75rem;" id="btn-clear-target">× Clear target</button>
+  <!-- Target queue panel -->
+  <div id="queue-panel" class="card" style="display:none;border-color:rgba(255,45,120,0.3);">
+    <div class="section-label" style="margin-top:0;">Targets queued — <span id="queue-count">0</span></div>
+    <div id="queue-list"></div>
+    <p class="queue-hint">Tap a target to select it, then scan their stash door.</p>
+    <button class="btn btn-secondary" style="margin-top:0.75rem;font-size:0.8rem;" id="btn-clear-all">× Clear all targets</button>
   </div>
 
   <!-- Mission log -->
@@ -86,7 +105,6 @@
 
 <div id="toast"></div>
 
-<!-- QR scanning library -->
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.min.js"></script>
 <script src="js/data.js"></script>
@@ -99,14 +117,19 @@ function showToast(msg, type = "") {
   clearTimeout(toastTimer);
   toastEl.textContent = msg;
   toastEl.className = "show " + type;
-  toastTimer = setTimeout(() => toastEl.className = "", 3000);
+  toastTimer = setTimeout(() => toastEl.className = "", 3500);
 }
 
 // ── State ──────────────────────────────────────────────────
 const params = new URLSearchParams(location.search);
 const myId = params.get("player");
 let myState = null;
-let pendingVictim = null;
+
+// Queue: array of target player objects, persisted in sessionStorage
+let targetQueue = [];
+// The currently selected target (for stash scanning)
+let activeTarget = null;
+
 let scanMode = null;
 let scanning = false;
 let stream = null;
@@ -114,57 +137,55 @@ let scanCanvas = document.createElement("canvas");
 let scanCtx = scanCanvas.getContext("2d");
 let scanRAF = null;
 
+const QUEUE_KEY = () => "gta_queue_" + myId;
+
+function saveQueue() {
+  sessionStorage.setItem(QUEUE_KEY(), JSON.stringify(targetQueue));
+}
+
+function loadQueue() {
+  try {
+    const saved = sessionStorage.getItem(QUEUE_KEY());
+    if (saved) targetQueue = JSON.parse(saved);
+  } catch (e) { targetQueue = []; }
+}
+
 // ── Init ──────────────────────────────────────────────────
 document.addEventListener("DOMContentLoaded", async () => {
   if (!myId) { location.href = "index.html"; return; }
-
   const me = getPlayerById(myId);
   if (!me) { location.href = "index.html"; return; }
 
-  // Save player id to localStorage so leaderboard can return here
   localStorage.setItem("gta_my_id", myId);
-
-  // Update leaderboard link to include player id for return trip
   document.getElementById("lb-link").href = "leaderboard.html?returnPlayer=" + myId;
 
   myState = await ensurePlayer(myId);
-
   document.getElementById("wallet-emoji").textContent = me.emoji;
   document.getElementById("wallet-name").textContent = me.name;
-  // Get fresh state from Supabase (not just the ensurePlayer result)
+
   const freshState = await getPlayerState(myId);
   updateWalletDisplay(freshState?.total_loot || myState?.total_loot || 0);
 
-  // Load heist log, then retry once after a short delay in case
-  // Supabase connection wasn't ready on first call
   loadHeistLog();
   setTimeout(loadHeistLog, 1500);
 
-  // Restore pending target from sessionStorage
-  const saved = sessionStorage.getItem("gta_pending_" + myId);
-  if (saved) {
-    pendingVictim = JSON.parse(saved);
-    showPendingPanel();
-  }
+  // Restore queue
+  loadQueue();
+  renderQueue();
 });
 
 function updateWalletDisplay(amount) {
-  document.getElementById("wallet-total").textContent =
-    "$" + amount.toLocaleString();
+  document.getElementById("wallet-total").textContent = "$" + amount.toLocaleString();
 }
 
 // ── Heist log ──────────────────────────────────────────────
 async function loadHeistLog() {
-  console.log("loadHeistLog called for:", myId);
   const history = await getRobberHistory(myId);
-  console.log("heist history result:", history);
   const logEl = document.getElementById("heist-log");
-
   if (!history || !history.length) {
     logEl.innerHTML = '<p class="text-muted text-center" style="padding:1.5rem 0;">No heists yet. Find a target.</p>';
     return;
   }
-
   logEl.innerHTML = history.map(h => {
     const target = getPlayerById(h.victim_id);
     const room = getRoomById(h.room_id);
@@ -186,25 +207,92 @@ async function loadHeistLog() {
   }).join("");
 }
 
-// ── Pending panel ──────────────────────────────────────────
-function showPendingPanel() {
-  if (!pendingVictim) return;
-  const room = getRoomById(pendingVictim.roomId);
-  document.getElementById("pending-emoji").textContent = pendingVictim.emoji;
-  document.getElementById("pending-name").textContent = pendingVictim.name;
-  document.getElementById("pending-room").textContent = room ? "→ " + room.name : "→ " + pendingVictim.roomId;
-  document.getElementById("pending-panel").style.display = "";
+// ── Target queue rendering ─────────────────────────────────
+function renderQueue() {
+  const panel = document.getElementById("queue-panel");
+  const list  = document.getElementById("queue-list");
+  const count = document.getElementById("queue-count");
+
+  if (!targetQueue.length) {
+    panel.style.display = "none";
+    activeTarget = null;
+    return;
+  }
+
+  panel.style.display = "";
+  count.textContent = targetQueue.length;
+
+  list.innerHTML = "";
+  targetQueue.forEach((target, i) => {
+    const room = getRoomById(target.roomId);
+    const isActive = activeTarget && activeTarget.id === target.id;
+
+    const item = document.createElement("div");
+    item.className = "queue-item" + (isActive ? " selected" : "");
+
+    item.innerHTML = `
+      <span class="queue-item-emoji">${target.emoji}</span>
+      <div class="queue-item-info">
+        <div class="queue-item-name">${target.name}</div>
+        <div class="queue-item-room">→ ${room ? room.name : target.roomId}</div>
+      </div>
+      <span class="queue-item-remove" data-index="${i}" title="Remove">✕</span>
+    `;
+
+    // Tap to select/deselect as active target
+    item.addEventListener("click", (e) => {
+      if (e.target.classList.contains("queue-item-remove")) return;
+      if (activeTarget && activeTarget.id === target.id) {
+        activeTarget = null; // deselect
+      } else {
+        activeTarget = target;
+        showToast(target.name + " selected — now scan their stash!", "success");
+      }
+      renderQueue();
+    });
+
+    list.appendChild(item);
+  });
+
+  // Remove individual target
+  list.querySelectorAll(".queue-item-remove").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const idx = parseInt(btn.dataset.index);
+      const removed = targetQueue.splice(idx, 1)[0];
+      if (activeTarget && activeTarget.id === removed.id) activeTarget = null;
+      saveQueue();
+      renderQueue();
+    });
+  });
 }
 
-document.getElementById("btn-clear-target").addEventListener("click", () => {
-  pendingVictim = null;
-  sessionStorage.removeItem("gta_pending_" + myId);
-  document.getElementById("pending-panel").style.display = "none";
+// Clear all
+document.getElementById("btn-clear-all").addEventListener("click", () => {
+  targetQueue = [];
+  activeTarget = null;
+  saveQueue();
+  renderQueue();
 });
 
 // ── Scanner ────────────────────────────────────────────────
 document.getElementById("btn-scan-victim").addEventListener("click", () => openScanner("victim"));
-document.getElementById("btn-scan-room").addEventListener("click", () => openScanner("room"));
+document.getElementById("btn-scan-room").addEventListener("click", () => {
+  if (!targetQueue.length) {
+    showToast("Scan a target's sticker first.", "error");
+    return;
+  }
+  if (!activeTarget) {
+    // Auto-select if only one in queue
+    if (targetQueue.length === 1) {
+      activeTarget = targetQueue[0];
+      renderQueue();
+    } else {
+      showToast("Tap a target in the queue to select them first.", "error");
+      return;
+    }
+  }
+  openScanner("room");
+});
 document.getElementById("btn-close-scanner").addEventListener("click", closeScanner);
 
 async function openScanner(mode) {
@@ -232,10 +320,7 @@ async function openScanner(mode) {
 function closeScanner() {
   scanning = false;
   cancelAnimationFrame(scanRAF);
-  if (stream) {
-    stream.getTracks().forEach(t => t.stop());
-    stream = null;
-  }
+  if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
   document.getElementById("scanner-container").style.display = "none";
 }
 
@@ -248,12 +333,7 @@ function scanFrame() {
     scanCtx.drawImage(video, 0, 0);
     const imgData = scanCtx.getImageData(0, 0, scanCanvas.width, scanCanvas.height);
     const code = jsQR(imgData.data, imgData.width, imgData.height, { inversionAttempts: "dontInvert" });
-    if (code) {
-      scanning = false;
-      closeScanner();
-      handleQR(code.data);
-      return;
-    }
+    if (code) { scanning = false; closeScanner(); handleQR(code.data); return; }
   }
   scanRAF = requestAnimationFrame(scanFrame);
 }
@@ -269,32 +349,43 @@ async function handleQR(raw) {
   if (scanMode === "victim") {
     if (!playerParam) { showToast("That's a stash code — scan a target sticker.", "error"); return; }
     if (playerParam === myId) { showToast("You can't rob yourself… yet.", "error"); return; }
+
     const target = getPlayerById(playerParam);
     if (!target) { showToast("Unknown player.", "error"); return; }
 
-    pendingVictim = target;
-    sessionStorage.setItem("gta_pending_" + myId, JSON.stringify(target));
-    showPendingPanel();
-    showToast("Target acquired: " + target.name + ". Now find their stash!", "success");
+    // Don't add duplicates
+    if (targetQueue.find(t => t.id === target.id)) {
+      showToast(target.name + " is already in your queue.", "error");
+      return;
+    }
+
+    targetQueue.push(target);
+    // Auto-select if first in queue
+    if (targetQueue.length === 1) activeTarget = target;
+    saveQueue();
+    renderQueue();
+    showToast("🎯 " + target.name + " added to queue!", "success");
 
   } else if (scanMode === "room") {
-    if (!roomParam) { showToast("That's a target sticker — scan a stash first.", "error"); return; }
-    if (!pendingVictim) { showToast("Scan a target's sticker first.", "error"); return; }
+    if (!roomParam) { showToast("That's a target sticker — scan a stash door.", "error"); return; }
+    if (!activeTarget) { showToast("Select a target from the queue first.", "error"); return; }
 
-    if (roomParam !== pendingVictim.roomId) {
-      const correctRoom = getRoomById(pendingVictim.roomId);
-      showToast("Wrong stash! Head to " + (correctRoom?.name || pendingVictim.roomId), "error");
+    if (roomParam !== activeTarget.roomId) {
+      const correctRoom = getRoomById(activeTarget.roomId);
+      showToast("Wrong stash! " + activeTarget.name + "'s stash is at " + (correctRoom?.name || activeTarget.roomId), "error");
       return;
     }
 
     document.getElementById("scanner-hint").textContent = "Processing heist…";
-    const result = await attemptHeist(myId, pendingVictim.id, roomParam);
+    const result = await attemptHeist(myId, activeTarget.id, roomParam);
 
     if (result.alreadyRobbed) {
-      showToast("You already robbed " + pendingVictim.name + ".", "error");
-      pendingVictim = null;
-      sessionStorage.removeItem("gta_pending_" + myId);
-      document.getElementById("pending-panel").style.display = "none";
+      showToast("You already robbed " + activeTarget.name + ".", "error");
+      // Remove from queue
+      targetQueue = targetQueue.filter(t => t.id !== activeTarget.id);
+      activeTarget = null;
+      saveQueue();
+      renderQueue();
       return;
     }
 
@@ -303,11 +394,13 @@ async function handleQR(raw) {
       return;
     }
 
-    const targetName = pendingVictim.name;
+    // Success — remove from queue
+    const targetName = activeTarget.name;
     const roomName = getRoomById(roomParam)?.name || roomParam;
-    pendingVictim = null;
-    sessionStorage.removeItem("gta_pending_" + myId);
-    document.getElementById("pending-panel").style.display = "none";
+    targetQueue = targetQueue.filter(t => t.id !== activeTarget.id);
+    activeTarget = targetQueue.length > 0 ? targetQueue[0] : null;
+    saveQueue();
+    renderQueue();
 
     document.getElementById("modal-label").textContent = targetName + " — ROBBED";
     document.getElementById("modal-loot").textContent = "+$" + result.loot.toLocaleString();
