@@ -235,6 +235,7 @@ function renderQueue() {
       <div class="queue-item-info">
         <div class="queue-item-name">${target.name}</div>
         <div class="queue-item-room">→ ${room ? room.name : target.roomId}</div>
+        <div style="font-size:0.65rem;color:var(--muted);margin-top:0.1rem;">${room ? room.floor : ""}</div>
       </div>
       <span class="queue-item-remove" data-index="${i}" title="Remove">✕</span>
     `;
@@ -246,7 +247,9 @@ function renderQueue() {
         activeTarget = null; // deselect
       } else {
         activeTarget = target;
-        showToast(target.name + " selected — now scan their stash!", "success");
+        const tRoom = getRoomById(target.roomId);
+    const floorHint = tRoom ? " · " + tRoom.floor : "";
+    showToast(target.name + " selected — " + (tRoom ? tRoom.name : "") + floorHint, "success");
       }
       renderQueue();
     });
@@ -372,7 +375,8 @@ async function handleQR(raw) {
 
     if (roomParam !== activeTarget.roomId) {
       const correctRoom = getRoomById(activeTarget.roomId);
-      showToast("Wrong stash! " + activeTarget.name + "'s stash is at " + (correctRoom?.name || activeTarget.roomId), "error");
+      const floorInfo = correctRoom?.floor ? " · " + correctRoom.floor : "";
+      showToast("Wrong stash! Head to " + (correctRoom?.name || activeTarget.roomId) + floorInfo, "error");
       return;
     }
 
