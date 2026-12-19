@@ -37,7 +37,7 @@ const ROOMS = [
   { id: "H109",  name: "H 109 — Admin Office",             floor: "First Floor", type: "Office",    min: 400,   max: 2000  },
   { id: "H112",  name: "H 112 — The Tutorial", floor: "First Floor", type: "Office",    min: 10000,  max: 20000 },
   { id: "H115",  name: "H 115 — Copy Room",                floor: "First Floor", type: "Office",    min: 50,    max: 400   },
-  { id: "H116",  name: "H 116 — Chair of Anthropology",         floor: "First Floor", type: "Office",    min: 9000,  max: 15000 },
+  { id: "H116",  name: "H 116 — The Chair of Anthropology",         floor: "First Floor", type: "Office",    min: 9000,  max: 15000 },
   { id: "H119",  name: "H 119 — Student Affairs",          floor: "First Floor", type: "Office",    min: 400,   max: 2000  },
   { id: "H125",  name: "H 125 — Carr Office",              floor: "First Floor", type: "Office",    min: 1500,  max: 7000  },
   { id: "H131",  name: "H 131 — Dietler Office",           floor: "First Floor", type: "Office",    min: 1500,  max: 7000  },
