@@ -109,7 +109,7 @@ const PLAYERS = [
 
   // MEZZANINE
   { id: "player_birss",       name: "Hayley Birss",          roomId: "M102",  emoji: "Ⓜ️", floor: "Mezzanine"   },
-  { id: "player_computerlab",   name: "Sam Alt Man",           roomId: "M101",  emoji: "Ⓜ️", floor: "Mezzanine"   },
+  { id: "player_computerlab",   name: "Sam Altman",           roomId: "M101",  emoji: "Ⓜ️", floor: "Mezzanine"   },
   { id: "player_silva",   name: "Kylo Silva",           roomId: "M134",  emoji: "Ⓜ️", floor: "Mezzanine"   },
   { id: "player_yao",   name: "Qicheng Yao",           roomId: "M131",  emoji: "Ⓜ️", floor: "Mezzanine"   },
 
