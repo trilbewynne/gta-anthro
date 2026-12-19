@@ -28,7 +28,7 @@ const ROOMS = [
   { id: "H006",  name: "H 006 — Newman Lab",               floor: "Basement",    type: "Lab",       min: 800,   max: 3500  },
   { id: "H006A", name: "H 006A — Newman Lab Annex",        floor: "Basement",    type: "Lab",       min: 300,   max: 1500  },
   { id: "H016",  name: "H 016 — The Toxic Avenger Lab",            floor: "Basement",    type: "Lab",       min: 1500,   max: 4000  },
-  { id: "H027",  name: "H 027 — Physical Anthro Lab",      floor: "Basement",    type: "Lab",       min: 9000,  max: 15000  },
+  { id: "H027",  name: "H 027 — The Tuttle Lab | Ammu-Nation",      floor: "Basement",    type: "Lab",       min: 9000,  max: 15000  },
 
   // FIRST FLOOR
   { id: "H101",  name: "H 101 — Registrar Classroom",      floor: "First Floor", type: "Classroom", min: 500,   max: 3000  },
@@ -37,7 +37,7 @@ const ROOMS = [
   { id: "H109",  name: "H 109 — Admin Office",             floor: "First Floor", type: "Office",    min: 400,   max: 2000  },
   { id: "H112",  name: "H 112 — Faculty Affairs (Trilbe!)",floor: "First Floor", type: "Office",    min: 10000,  max: 20000 },
   { id: "H115",  name: "H 115 — Copy Room",                floor: "First Floor", type: "Office",    min: 50,    max: 400   },
-  { id: "H116",  name: "H 116 — Department Chair",         floor: "First Floor", type: "Office",    min: 9000,  max: 15000 },
+  { id: "H116",  name: "H 116 — The Chair's Office | Nine 1 Nine",         floor: "First Floor", type: "Office",    min: 9000,  max: 15000 },
   { id: "H119",  name: "H 119 — Student Affairs",          floor: "First Floor", type: "Office",    min: 400,   max: 2000  },
   { id: "H125",  name: "H 125 — Carr Office",              floor: "First Floor", type: "Office",    min: 1500,  max: 7000  },
   { id: "H131",  name: "H 131 — Dietler Office",           floor: "First Floor", type: "Office",    min: 1500,  max: 7000  },
@@ -46,7 +46,7 @@ const ROOMS = [
   { id: "H138",  name: "H 138 — Kolata Lab",               floor: "First Floor", type: "Lab",       min: 1000,  max: 5000  },
 
   // MEZZANINE
-  { id: "M101",  name: "M 101 — Grad Computer Lab",        floor: "Mezzanine",   type: "Lab",       min: 9000,  max: 15000  },
+  { id: "M101",  name: "M 101 — The Computer Lab | Weazel News",        floor: "Mezzanine",   type: "Lab",       min: 9000,  max: 15000  },
   { id: "M102",  name: "M 102 — Legally in Canada",      floor: "Mezzanine",   type: "Classroom", min: 500,   max: 2500  },
   { id: "M115",  name: "M 115 — Mittal Office",            floor: "Mezzanine",   type: "Office",    min: 1000,  max: 5000  },
   { id: "M116",  name: "M 116 — Mulvaney Office",          floor: "Mezzanine",   type: "Office",    min: 1000,  max: 5000  },
@@ -70,12 +70,12 @@ const ROOMS = [
   { id: "H223",  name: "H 223 — You are entering Mauritius",          floor: "Second Floor", type: "Office",   min: 500,   max: 3000  },
   { id: "H224",  name: "H 224 — Visiting Office",          floor: "Second Floor", type: "Office",   min: 500,   max: 3000  },
   { id: "H227",  name: "H 227 — Li Office",                floor: "Second Floor", type: "Office",   min: 2000,  max: 9000  },
-  { id: "H236",  name: "H 236 — The Space",              floor: "Second Floor", type: "Office",   min: 9000,   max: 15000   },
+  { id: "H236",  name: "H 236 — The Space | Air Biscuit",              floor: "Second Floor", type: "Office",   min: 9000,   max: 15000   },
   { id: "H237",  name: "H 237 — Gal Office",               floor: "Second Floor", type: "Office",   min: 2000,  max: 9000  },
   { id: "H238",  name: "H 238 — La Placita de Santurce",            floor: "Second Floor", type: "Office",   min: 2000,  max: 9000  },
 
   // THIRD FLOOR
-  { id: "H301",  name: "H 301 — Ling Anth Lab",    floor: "Third Floor",  type: "Lab",      min: 9000,  max: 15000  },
+  { id: "H301",  name: "H 301 — Ling Anth Lab | Cocoteo FM",    floor: "Third Floor",  type: "Lab",      min: 9000,  max: 15000  },
   { id: "H302",  name: "H 302 — 24-Kuret Gold",  floor: "Third Floor",  type: "Lab",      min: 1500,  max: 6000  },
   { id: "H306",  name: "H 306 — The Zhou-ology Lab",                floor: "Third Floor",  type: "Lab",      min: 2000,  max: 8000  },
   { id: "H307",  name: "H 307 — Le cirque",    floor: "Third Floor",  type: "Lab",      min: 2000,  max: 8000  },
@@ -98,25 +98,30 @@ const ROOMS = [
 const PLAYERS = [
   // BASEMENT
   { id: "player_schroff",       name: "Tavin Schroff",            roomId: "H001A",  emoji: "1️⃣", floor: "First Floor" },
+  { id: "player_tuttle",       name: "The Tuttle Lab | Ammu-Nation",            roomId: "H027",  emoji: "1️⃣", floor: "First Floor" },
   { id: "player_mcconnell",       name: "Reed McConnell",            roomId: "H016",  emoji: "1️⃣", floor: "First Floor" },
 
   // FACULTY — First Floor
   { id: "player_beal",       name: "Anne Beal",            roomId: "H134",  emoji: "1️⃣", floor: "First Floor" },
   { id: "player_torresola",       name: "Eva Torresola",            roomId: "H105",  emoji: "1️⃣", floor: "First Floor" },
+  { id: "player_thechair",       name: "The Chair's Office | Nine 1 Nine",            roomId: "H116",  emoji: "1️⃣", floor: "First Floor" },
   { id: "player_livinis",       name: "Faron Livinis",            roomId: "H135",  emoji: "1️⃣", floor: "First Floor" },
 
   // MEZZANINE
   { id: "player_birss",       name: "Hayley Birss",          roomId: "M102",  emoji: "Ⓜ️", floor: "Mezzanine"   },
+  { id: "player_computerlab",   name: "The Computer Lab | Weazel News",           roomId: "M101",  emoji: "Ⓜ️", floor: "Mezzanine"   },
   { id: "player_silva",   name: "Kylo Silva",           roomId: "M134",  emoji: "Ⓜ️", floor: "Mezzanine"   },
   { id: "player_yao",   name: "Qicheng Yao",           roomId: "M131",  emoji: "Ⓜ️", floor: "Mezzanine"   },
 
   // FACULTY — Second Floor
   { id: "player_aqiil",   name: "Aqiil",     roomId: "H223",  emoji: "2️⃣", floor: "Second Floor"},
+  { id: "player_thespace",       name: "The Space | Air Biscuit",         roomId: "H236",  emoji: "2️⃣", floor: "Second Floor"},
   { id: "player_soldevila",       name: "Manuel Ariel Soldevila",         roomId: "H238",  emoji: "2️⃣", floor: "Second Floor"},
 
   // FACULTY — Third Floor
   { id: "player_kuret",  name: "Emily Kuret",   roomId: "H302",  emoji: "3️⃣", floor: "Third Floor" },
   { id: "player_rimbault",     name: "Eléonore Rimbault",   roomId: "H307",  emoji: "3️⃣", floor: "Third Floor" },
+  { id: "player_linganthlab",     name: "Ling Anth Lab | Cocoteo FM",   roomId: "H301",  emoji: "3️⃣", floor: "Third Floor" },
   { id: "player_zhou",     name: "Qianyu (Iris) Zhou",   roomId: "H306",  emoji: "3️⃣", floor: "Third Floor" },
 
   // GRAD STUDENTS (shared spaces — add names here as needed)
