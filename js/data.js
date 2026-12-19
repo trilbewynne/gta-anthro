@@ -125,10 +125,10 @@ const PLAYERS = [
   { id: "player_zhou",     name: "Qianyu (Iris) Zhou",   roomId: "H306",  emoji: "3️⃣", floor: "Third Floor" },
 
   // GRAD STUDENTS (shared spaces — add names here as needed)
-  { id: "player_grad_1",       name: "PhD Student 1",          roomId: "H001",  emoji: "📚", floor: "Basement"    },
-  { id: "player_grad_2",       name: "PhD Student 2",          roomId: "H001",  emoji: "📚", floor: "Basement"    },
-  { id: "player_grad_3",       name: "PhD Student 3",          roomId: "H313",  emoji: "📚", floor: "Third Floor" },
-  { id: "player_grad_4",       name: "PhD Student 4",          roomId: "H313",  emoji: "📚", floor: "Third Floor" },
+  //  { id: "player_grad_1",       name: "PhD Student 1",          roomId: "H001",  emoji: "📚", floor: "Basement"    },
+  // { id: "player_grad_2",       name: "PhD Student 2",          roomId: "H001",  emoji: "📚", floor: "Basement"    },
+  // { id: "player_grad_3",       name: "PhD Student 3",          roomId: "H313",  emoji: "📚", floor: "Third Floor" },
+  // { id: "player_grad_4",       name: "PhD Student 4",          roomId: "H313",  emoji: "📚", floor: "Third Floor" },
 
   // Add more players below using the same format:
   // { id: "player_UNIQUE_ID", name: "Full Name", roomId: "ROOM_ID", emoji: "🎓", floor: "Floor Name" },
