@@ -150,15 +150,12 @@ const LOOT_FLAVORS = [
   "Took the ergonomic chair. Worth every dollar.",
   "Skimmed the travel reimbursement funds.",
   "Raided the desk drawer. Goldmine of Amazon gift cards.",
-  "Hacked the thermostat. Sold the temperature data.",
-  "Ran off with the printed dissertations. No witnesses.",
-  "Walked out with a rare first-edition monograph.",
+  "Hacked Haskell's thermostat. Sold the temperature data.",
+  "Walked out with a rare first-edition monograph. No witnesses.",
   "Found the IRB approval stamp. Used it on everything.",
-  "Cleaned out the mezz fridge. Left a strongly worded note.",
   "Absconded with three years of unread faculty meeting minutes.",
-  "Took the coffee syrups. The good, refrigerated ones.",
   "Found a lost dissertation chapter. Sold it back.",
-  "Seized the HDMI dongle. No questions asked.",
+  "Seized the HDMI dongles. No questions asked.",
 ];
 
 // Helper: get a room by id
