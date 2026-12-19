@@ -35,7 +35,7 @@ const ROOMS = [
   { id: "H102",  name: "H 102 — Department Storage",       floor: "First Floor", type: "Storage",   min: 100,   max: 600   },
   { id: "H105",  name: "H 105 — La Torre Sola",         floor: "First Floor", type: "Office",    min: 1500,  max: 6000  },
   { id: "H109",  name: "H 109 — Admin Office",             floor: "First Floor", type: "Office",    min: 400,   max: 2000  },
-  { id: "H112",  name: "H 112 — Faculty Affairs (Trilbe!)",floor: "First Floor", type: "Office",    min: 10000,  max: 20000 },
+  { id: "H112",  name: "H 112 — The Tutorial", floor: "First Floor", type: "Office",    min: 10000,  max: 20000 },
   { id: "H115",  name: "H 115 — Copy Room",                floor: "First Floor", type: "Office",    min: 50,    max: 400   },
   { id: "H116",  name: "H 116 — The Chair's Office | Nine 1 Nine",         floor: "First Floor", type: "Office",    min: 9000,  max: 15000 },
   { id: "H119",  name: "H 119 — Student Affairs",          floor: "First Floor", type: "Office",    min: 400,   max: 2000  },
@@ -104,6 +104,7 @@ const PLAYERS = [
   // FACULTY — First Floor
   { id: "player_beal",       name: "Anne Beal",            roomId: "H134",  emoji: "1️⃣", floor: "First Floor" },
   { id: "player_torresola",       name: "Eva Torresola",            roomId: "H105",  emoji: "1️⃣", floor: "First Floor" },
+  { id: "player_trilbe",       name: "Moderator",            roomId: "H112",  emoji: "1️⃣", floor: "First Floor" },
   { id: "player_thechair",       name: "Il Duce",            roomId: "H116",  emoji: "1️⃣", floor: "First Floor" },
   { id: "player_livinis",       name: "Faron Livinis",            roomId: "H135",  emoji: "1️⃣", floor: "First Floor" },
 
