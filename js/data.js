@@ -99,12 +99,12 @@ const PLAYERS = [
   // BASEMENT
   { id: "player_schroff",       name: "Tavin Schroff",            roomId: "H001A",  emoji: "🅱️", floor: "Basement" },
   { id: "player_mcconnell",       name: "Reed McConnell",            roomId: "H016",  emoji: "🅱️", floor: "Basement" },
-  { id: "player_tuttle",       name: "The Mothman",            roomId: "H027",  emoji: "🅱️", floor: "Basement" },
+  { id: "player_tuttle",       name: "Carlos Ray Norris",            roomId: "H027",  emoji: "🅱️", floor: "Basement" },
 
   // FACULTY — First Floor
   { id: "player_torresola",       name: "Eva Torresola",            roomId: "H105",  emoji: "1️⃣", floor: "First Floor" },
   { id: "player_trilbe",       name: "The Moderator",            roomId: "H112",  emoji: "1️⃣", floor: "First Floor" },
-  { id: "player_thechair",       name: "Maître Kafou",            roomId: "H116",  emoji: "1️⃣", floor: "First Floor" },
+  { id: "player_thechair",       name: "Tijs Michiel Verwest",            roomId: "H116",  emoji: "1️⃣", floor: "First Floor" },
   { id: "player_beal",       name: "Anne Beal",            roomId: "H134",  emoji: "1️⃣", floor: "First Floor" },
   { id: "player_livinis",       name: "Faron Livinis",            roomId: "H135",  emoji: "1️⃣", floor: "First Floor" },
 
@@ -117,7 +117,7 @@ const PLAYERS = [
   // FACULTY — Second Floor
   { id: "player_ogbu",   name: "Yolian Ogbu",     roomId: "H211",  emoji: "2️⃣", floor: "Second Floor"},
   { id: "player_aqiil",   name: "Aqiil",     roomId: "H223",  emoji: "2️⃣", floor: "Second Floor"},
-  { id: "player_thespace",       name: "Redacted",         roomId: "H236",  emoji: "2️⃣", floor: "Second Floor"},
+  { id: "player_thespace",       name: "Tenzin Gyatso",         roomId: "H236",  emoji: "2️⃣", floor: "Second Floor"},
   { id: "player_soldevila",       name: "Manuel Ariel Soldevila",         roomId: "H238",  emoji: "2️⃣", floor: "Second Floor"},
 
   // FACULTY — Third Floor
