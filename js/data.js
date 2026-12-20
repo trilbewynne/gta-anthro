@@ -99,7 +99,7 @@ const PLAYERS = [
   // BASEMENT
   { id: "player_schroff",       name: "Tavin Schroff",            roomId: "H001A",  emoji: "🅱️", floor: "Basement" },
   { id: "player_mcconnell",       name: "Reed McConnell",            roomId: "H016",  emoji: "🅱️", floor: "Basement" },
-  { id: "player_tuttle",       name: "Carlos Ray Norris",            roomId: "H027",  emoji: "🅱️", floor: "Basement" },
+  { id: "player_tuttle",       name: "Carlos Norris",            roomId: "H027",  emoji: "🅱️", floor: "Basement" },
 
   // FACULTY — First Floor
   { id: "player_torresola",       name: "Eva Torresola",            roomId: "H105",  emoji: "1️⃣", floor: "First Floor" },
@@ -121,7 +121,7 @@ const PLAYERS = [
   { id: "player_soldevila",       name: "Manuel Ariel Soldevila",         roomId: "H238",  emoji: "2️⃣", floor: "Second Floor"},
 
   // FACULTY — Third Floor
-  { id: "player_linganthlab",     name: "Benito Martínez Ocasio",   roomId: "H301",  emoji: "3️⃣", floor: "Third Floor" },
+  { id: "player_linganthlab",     name: "Benito Martínez-Ocasio",   roomId: "H301",  emoji: "3️⃣", floor: "Third Floor" },
   { id: "player_kuret",  name: "Emily Kuret",   roomId: "H302",  emoji: "3️⃣", floor: "Third Floor" },
   { id: "player_zhou",     name: "Qianyu (Iris) Zhou",   roomId: "H306",  emoji: "3️⃣", floor: "Third Floor" },
   { id: "player_rimbault",     name: "Eléonore Rimbault",   roomId: "H307",  emoji: "3️⃣", floor: "Third Floor" },
