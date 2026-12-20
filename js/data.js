@@ -28,7 +28,7 @@ const ROOMS = [
   { id: "H006",  name: "H 006 | Newman Lab",               floor: "Basement",    type: "Lab",       min: 800,   max: 3500  },
   { id: "H006A", name: "H 006A | Newman Lab Annex",        floor: "Basement",    type: "Lab",       min: 300,   max: 1500  },
   { id: "H016",  name: "H 016 | The Toxic Avenger Lab",            floor: "Basement",    type: "Lab",       min: 1500,   max: 7000  },
-  { id: "H027",  name: "H 027 | The Tuttle Lab",      floor: "Basement",    type: "Lab",       min: 9000,  max: 15000  },
+  { id: "H027",  name: "H 027 | The Evolutionary Anthropology Lab",      floor: "Basement",    type: "Lab",       min: 9000,  max: 15000  },
 
   // FIRST FLOOR
   { id: "H101",  name: "H 101 | Registrar Classroom",      floor: "First Floor", type: "Classroom", min: 500,   max: 3000  },
@@ -46,7 +46,7 @@ const ROOMS = [
   { id: "H138",  name: "H 138 | Kolata Lab",               floor: "First Floor", type: "Lab",       min: 1000,  max: 5000  },
 
   // MEZZANINE
-  { id: "M101",  name: "M 101 | The Mainframe",        floor: "Mezzanine",   type: "Lab",       min: 9000,  max: 15000  },
+  { id: "M101",  name: "M 101 | The PhD Student Computer Lab",        floor: "Mezzanine",   type: "Lab",       min: 9000,  max: 15000  },
   { id: "M102",  name: "M 102 | You Are Now Entering Canada",      floor: "Mezzanine",   type: "Classroom", min: 500,   max: 2500  },
   { id: "M115",  name: "M 115 | Mittal Office",            floor: "Mezzanine",   type: "Office",    min: 1000,  max: 5000  },
   { id: "M116",  name: "M 116 | Mulvaney Office",          floor: "Mezzanine",   type: "Office",    min: 1000,  max: 5000  },
@@ -70,7 +70,7 @@ const ROOMS = [
   { id: "H223",  name: "H 223 | Le Morne Brabant",          floor: "Second Floor", type: "Office",   min: 500,   max: 3000  },
   { id: "H224",  name: "H 224 | Visiting Office",          floor: "Second Floor", type: "Office",   min: 500,   max: 3000  },
   { id: "H227",  name: "H 227 | Li Office",                floor: "Second Floor", type: "Office",   min: 2000,  max: 9000  },
-  { id: "H236",  name: "H 236 | Refuge",              floor: "Second Floor", type: "Office",   min: 9000,   max: 15000   },
+  { id: "H236",  name: "H 236 | Quiet Space and Childcare Room",              floor: "Second Floor", type: "Office",   min: 9000,   max: 15000   },
   { id: "H237",  name: "H 237 | Gal Office",               floor: "Second Floor", type: "Office",   min: 2000,  max: 9000  },
   { id: "H238",  name: "H 238 | Sociedad Anónima Deportiva",            floor: "Second Floor", type: "Office",   min: 2000,  max: 9000  },
 
@@ -79,10 +79,10 @@ const ROOMS = [
   { id: "H302",  name: "H 302 | 24-Kuret Gold",  floor: "Third Floor",  type: "Lab",      min: 1500,  max: 6000  },
   { id: "H306",  name: "H 306 | The Zhou-ology Lab",                floor: "Third Floor",  type: "Lab",      min: 2000,  max: 8000  },
   { id: "H307",  name: "H 307 | Le cirque",    floor: "Third Floor",  type: "Lab",      min: 2000,  max: 8000  },
-  { id: "H312",  name: "H 312 | Media Lab / Classroom",    floor: "Third Floor",  type: "Lab",      min: 2000,  max: 8000  },
+  { id: "H312",  name: "H 312 | Media Lab and Classroom",    floor: "Third Floor",  type: "Lab",      min: 2000,  max: 8000  },
   { id: "H313",  name: "H 313 | PhD Student Office",       floor: "Third Floor",  type: "Office",   min: 300,   max: 2000  },
   { id: "H314",  name: "H 314 | Sunder Rajan Office",      floor: "Third Floor",  type: "Office",   min: 2000,  max: 9000  },
-  { id: "H315",  name: "H 315 | Registrar Classroom",      floor: "Third Floor",  type: "Classroom",min: 1000,  max: 5000  },
+  { id: "H315",  name: "H 315 | Registrar Classroom",      floor: "Third Floor",  type: "Classroom", min: 1000,  max: 5000  },
   { id: "H318",  name: "H 318 | Yao Office",               floor: "Third Floor",  type: "Office",   min: 2000,  max: 9000  },
   { id: "H324",  name: "H 324 | Nakassis Office",          floor: "Third Floor",  type: "Office",   min: 2000,  max: 9000  },
   { id: "H327",  name: "H 327 | Russell Office",           floor: "Third Floor",  type: "Office",   min: 2000,  max: 9000  },
