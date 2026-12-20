@@ -75,7 +75,7 @@ const ROOMS = [
   { id: "H238",  name: "H 238 | Sociedad Anónima Deportiva",            floor: "Second Floor", type: "Office",   min: 2000,  max: 9000  },
 
   // THIRD FLOOR
-  { id: "H301",  name: "H 301 | The Ling Anth Lab",    floor: "Third Floor",  type: "Lab",      min: 9000,  max: 15000  },
+  { id: "H301",  name: "H 301 | The Linguistic Anthropology Lab",    floor: "Third Floor",  type: "Lab",      min: 9000,  max: 15000  },
   { id: "H302",  name: "H 302 | 24-Kuret Gold",  floor: "Third Floor",  type: "Lab",      min: 1500,  max: 6000  },
   { id: "H306",  name: "H 306 | The Zhou-ology Lab",                floor: "Third Floor",  type: "Lab",      min: 2000,  max: 8000  },
   { id: "H307",  name: "H 307 | Le cirque",    floor: "Third Floor",  type: "Lab",      min: 2000,  max: 8000  },
