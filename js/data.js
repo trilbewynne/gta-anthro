@@ -141,22 +141,22 @@ const PLAYERS = [
 const LOOT_FLAVORS = [
   "Cracked the filing cabinet. Jackpot.",
   "The safe was behind a Malinowski poster. Cliche.",
-  "Grabbed the petty cash and a half-eaten granola bar.",
+  "Grabbed the petty cash and a half-eaten banh-mi.",
   "Fieldwork grant money. Still warm.",
   "Seized the departmental credit card. No PIN needed.",
   "Faculty discretionary fund. Surprised we have one.",
-  "Stole the Nespresso. And the pods.",
-  "Liberated a box of unused course readers. Sold them on eBay.",
+  "Sold the Nespresso. And the pods.",
+  "Liberated a box of lab supplies. Sold them on eBay.",
   "Found tenure paperwork. Shredded it. Priceless.",
   "Took the ergonomic chair. Worth every dollar.",
-  "Skimmed the travel reimbursement funds.",
+  "Skimmed the travel reimbursement funds. No questions asked.",
   "Raided the desk drawer. Goldmine of Amazon gift cards.",
   "Hacked Haskell's thermostat. Sold the temperature data.",
   "Walked out with a rare first-edition monograph. No witnesses.",
   "Found the IRB approval stamp. Used it on everything.",
   "Absconded with three years of unread faculty meeting minutes.",
-  "Found a lost dissertation chapter. Sold it back.",
-  "Seized the HDMI dongles. No questions asked.",
+  "Found a lost dissertation chapter. Ransomed it back.",
+  "Seized the department laptop. Listed it on Facebook Marketplace.",
 ];
 
 // Helper: get a room by id
