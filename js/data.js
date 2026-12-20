@@ -141,7 +141,7 @@ const PLAYERS = [
 // Random heist descriptions shown when a room is robbed.
 const LOOT_FLAVORS = [
   "Cracked the filing cabinet. Jackpot.",
-  "The safe was behind a Malinowski poster. Cliche.",
+  "The safe was behind a Malinowski poster. Cliché.",
   "Grabbed the petty cash and a half-eaten banh-mi.",
   "Fieldwork grant money. Still warm.",
   "Seized the departmental credit card. No PIN needed.",
@@ -157,7 +157,7 @@ const LOOT_FLAVORS = [
   "Found the IRB approval stamp. Used it on everything.",
   "Absconded with three years of unread faculty meeting minutes.",
   "Found a lost dissertation chapter. Ransomed it back.",
-  "Seized the department laptop. Listed it on Facebook Marketplace.",
+  "Seized the department's loaner laptop. Listed it on Marketplace.",
 ];
 
 // Helper: get a room by id
