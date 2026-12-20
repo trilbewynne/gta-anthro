@@ -97,9 +97,9 @@ const ROOMS = [
 
 const PLAYERS = [
   // BASEMENT
-  { id: "player_schroff",       name: "Tavin Schroff",            roomId: "H001A",  emoji: "0️⃣", floor: "Basement" },
-  { id: "player_tuttle",       name: "The Mothman",            roomId: "H027",  emoji: "0️⃣", floor: "Basement" },
-  { id: "player_mcconnell",       name: "Reed McConnell",            roomId: "H016",  emoji: "0️⃣", floor: "Basement" },
+  { id: "player_schroff",       name: "Tavin Schroff",            roomId: "H001A",  emoji: "🅱️", floor: "Basement" },
+  { id: "player_tuttle",       name: "The Mothman",            roomId: "H027",  emoji: "🅱️", floor: "Basement" },
+  { id: "player_mcconnell",       name: "Reed McConnell",            roomId: "H016",  emoji: "🅱️", floor: "Basement" },
 
   // FACULTY — First Floor
   { id: "player_beal",       name: "Anne Beal",            roomId: "H134",  emoji: "1️⃣", floor: "First Floor" },
