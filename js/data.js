@@ -87,7 +87,7 @@ const ROOMS = [
   { id: "H324",  name: "H 324 | Nakassis Office",          floor: "Third Floor",  type: "Office",   min: 2000,  max: 9000  },
   { id: "H327",  name: "H 327 | Russell Office",           floor: "Third Floor",  type: "Office",   min: 2000,  max: 9000  },
   { id: "H331",  name: "H 331 | Solomon Office",           floor: "Third Floor",  type: "Office",   min: 2000,  max: 9000  },
-  { id: "H338",  name: "H 338 | The Eternal City",  floor: "Third Floor",  type: "Office",   min: 200,   max: 1500  },
+  { id: "H338",  name: "H 338 | La Città Eterna",  floor: "Third Floor",  type: "Office",   min: 200,   max: 1500  },
 ];
 
 // ── PLAYERS ───────────────────────────────────────────────────────────────────
