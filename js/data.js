@@ -105,7 +105,7 @@ const PLAYERS = [
   { id: "player_beal",       name: "Anne Beal",            roomId: "H134",  emoji: "1️⃣", floor: "First Floor" },
   { id: "player_torresola",       name: "Eva Torresola",            roomId: "H105",  emoji: "1️⃣", floor: "First Floor" },
   { id: "player_trilbe",       name: "Moderator",            roomId: "H112",  emoji: "1️⃣", floor: "First Floor" },
-  { id: "player_thechair",       name: "Il Duce",            roomId: "H116",  emoji: "1️⃣", floor: "First Floor" },
+  { id: "player_thechair",       name: "Maître Kafou",            roomId: "H116",  emoji: "1️⃣", floor: "First Floor" },
   { id: "player_livinis",       name: "Faron Livinis",            roomId: "H135",  emoji: "1️⃣", floor: "First Floor" },
 
   // MEZZANINE
