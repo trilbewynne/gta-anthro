@@ -87,7 +87,7 @@ const ROOMS = [
   { id: "H324",  name: "H 324 | Nakassis Office",          floor: "Third Floor",  type: "Office",   min: 2000,  max: 9000  },
   { id: "H327",  name: "H 327 | Russell Office",           floor: "Third Floor",  type: "Office",   min: 2000,  max: 9000  },
   { id: "H331",  name: "H 331 | Solomon Office",           floor: "Third Floor",  type: "Office",   min: 2000,  max: 9000  },
-  { id: "H338",  name: "H 338 | Faculty Office (vacant)",  floor: "Third Floor",  type: "Office",   min: 200,   max: 1500  },
+  { id: "H338",  name: "H 338 | The Eternal City",  floor: "Third Floor",  type: "Office",   min: 200,   max: 1500  },
 ];
 
 // ── PLAYERS ───────────────────────────────────────────────────────────────────
@@ -125,6 +125,7 @@ const PLAYERS = [
   { id: "player_rimbault",     name: "Eléonore Rimbault",   roomId: "H307",  emoji: "3️⃣", floor: "Third Floor" },
   { id: "player_linganthlab",     name: "Tupac",   roomId: "H301",  emoji: "3️⃣", floor: "Third Floor" },
   { id: "player_zhou",     name: "Qianyu (Iris) Zhou",   roomId: "H306",  emoji: "3️⃣", floor: "Third Floor" },
+  { id: "player_giovannone",     name: "Roma Giovannone",   roomId: "H338",  emoji: "3️⃣", floor: "Third Floor" },
 
   // GRAD STUDENTS (shared spaces — add names here as needed)
   //  { id: "player_grad_1",       name: "PhD Student 1",          roomId: "H001",  emoji: "📚", floor: "Basement"    },
