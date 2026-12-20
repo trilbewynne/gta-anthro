@@ -121,7 +121,7 @@ const PLAYERS = [
   { id: "player_soldevila",       name: "Manuel Ariel Soldevila",         roomId: "H238",  emoji: "2️⃣", floor: "Second Floor"},
 
   // FACULTY — Third Floor
-  { id: "player_linganthlab",     name: "Tupac",   roomId: "H301",  emoji: "3️⃣", floor: "Third Floor" },
+  { id: "player_linganthlab",     name: "Benito Antonio Martínez Ocasio",   roomId: "H301",  emoji: "3️⃣", floor: "Third Floor" },
   { id: "player_kuret",  name: "Emily Kuret",   roomId: "H302",  emoji: "3️⃣", floor: "Third Floor" },
   { id: "player_zhou",     name: "Qianyu (Iris) Zhou",   roomId: "H306",  emoji: "3️⃣", floor: "Third Floor" },
   { id: "player_rimbault",     name: "Eléonore Rimbault",   roomId: "H307",  emoji: "3️⃣", floor: "Third Floor" },
