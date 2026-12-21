@@ -88,7 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
   sorted.forEach(p => {
     const opt = document.createElement("option");
     opt.value = p.id;
-    opt.textContent = p.emoji + " " + p.name;
+    opt.textContent = p.emoji + "\u00A0" + p.name.replace(/ /g, "\u00A0");
     sel.appendChild(opt);
   });
 
