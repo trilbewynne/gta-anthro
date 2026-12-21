@@ -122,10 +122,10 @@ const PLAYERS = [
 
   // FACULTY — Third Floor
   { id: "player_linganthlab",     name: "Benito Martínez-Ocasio",   roomId: "H301",  emoji: "🏦", floor: "Third Floor" },
-  { id: "player_kuret",  name: "Emily Kuret",   roomId: "H302",  emoji: "💸", floor: "Third Floor" },
-  { id: "player_zhou",     name: "Qianyu (Iris) Zhou",   roomId: "H306",  emoji: "💸", floor: "Third Floor" },
-  { id: "player_rimbault",     name: "Eléonore Rimbault",   roomId: "H307",  emoji: "💸", floor: "Third Floor" },
-  { id: "player_giovannone",     name: "Roma Giovannone",   roomId: "H338",  emoji: "💸", floor: "Third Floor" },
+  { id: "player_kuret",  name: "Emily Kuret",   roomId: "H302",  emoji: "🤑", floor: "Third Floor" },
+  { id: "player_zhou",     name: "Qianyu (Iris) Zhou",   roomId: "H306",  emoji: "🤑", floor: "Third Floor" },
+  { id: "player_rimbault",     name: "Eléonore Rimbault",   roomId: "H307",  emoji: "🤑", floor: "Third Floor" },
+  { id: "player_giovannone",     name: "Roma Giovannone",   roomId: "H338",  emoji: "🤑", floor: "Third Floor" },
 
   // GRAD STUDENTS (shared spaces — add names here as needed)
   //  { id: "player_grad_1",       name: "PhD Student 1",          roomId: "H001",  emoji: "📚", floor: "Basement"    },
