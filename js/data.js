@@ -52,7 +52,7 @@ const ROOMS = [
   { id: "M116",  name: "M 116 | Mulvaney Office",          floor: "Mezzanine",   type: "Office",    min: 1000,  max: 5000  },
   { id: "M131",  name: "M 131 | Casino Royale",                  floor: "Mezzanine",   type: "Lab",       min: 2000,   max: 8000  },
   { id: "M132",  name: "M 132 | Paracha/Grigg Office",     floor: "Mezzanine",   type: "Office",    min: 800,   max: 3500  },
-  { id: "M134",  name: "M 134 | The Silva Spoon",            floor: "Mezzanine",   type: "Office",    min: 1500,  max: 6000  },
+  { id: "M134",  name: "M 134 | The Silva Spoon",            floor: "Mezzanine",   type: "Office",    min: 2000,  max: 8000  },
   { id: "M135",  name: "M 135 | Montoya Office",           floor: "Mezzanine",   type: "Office",    min: 1500,  max: 6000  },
   { id: "M136",  name: "M 136 | Fisch Office",             floor: "Mezzanine",   type: "Office",    min: 1500,  max: 6000  },
   { id: "MLOUNGE", name: "Mezzanine Lounge",               floor: "Mezzanine",   type: "Lounge",    min: 500,   max: 3000  },
