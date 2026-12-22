@@ -66,7 +66,7 @@ const ROOMS = [
   { id: "H211",  name: "H 211 | Dahlak Kebir",           floor: "Second Floor", type: "Office",   min: 2000,  max: 9000  },
   { id: "H212",  name: "H 212 | Palmie Office",            floor: "Second Floor", type: "Office",   min: 2000,  max: 9000  },
   { id: "H213",  name: "H 213 | Mazzarella Office",        floor: "Second Floor", type: "Office",   min: 2000,  max: 9000  },
-  { id: "H216",  name: "H 216 | Jobson Office",            floor: "Second Floor", type: "Office",   min: 2000,  max: 9000  },
+  { id: "H216",  name: "H 216 | J'ouvert",            floor: "Second Floor", type: "Office",   min: 7000,  max: 11000  },
   { id: "H223",  name: "H 223 | Le Morne Brabant",          floor: "Second Floor", type: "Office",   min: 500,   max: 3000  },
   { id: "H224",  name: "H 224 | Visiting Office",          floor: "Second Floor", type: "Office",   min: 500,   max: 3000  },
   { id: "H227",  name: "H 227 | Li Office",                floor: "Second Floor", type: "Office",   min: 2000,  max: 9000  },
@@ -117,6 +117,7 @@ const PLAYERS = [
   // FACULTY — Second Floor
   { id: "player_ogbu",   name: "Yolian Ogbu",     roomId: "H211",  emoji: "💳", floor: "Second Floor"},
   { id: "player_aqiil",   name: "Aqiil",     roomId: "H223",  emoji: "💳", floor: "Second Floor"},
+  { id: "player_jobson",   name: "Ryan Jobson",     roomId: "H216",  emoji: "💳", floor: "Second Floor"},
   { id: "player_thespace",       name: "Lucia Caminos",         roomId: "H236",  emoji: "🏦", floor: "Second Floor"},
   { id: "player_soldevila",       name: "Manuel Ariel Soldevila",         roomId: "H238",  emoji: "💳", floor: "Second Floor"},
 
