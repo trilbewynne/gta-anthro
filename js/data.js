@@ -47,7 +47,7 @@ const ROOMS = [
 
   // MEZZANINE
   { id: "M101",  name: "🔐 M 101 | The PhD Student Computer Lab",        floor: "Mezzanine",   type: "Lab",       min: 9000,  max: 15000  },
-  { id: "M102",  name: "M 102 | You Are Now Entering Canada",      floor: "Mezzanine",   type: "Classroom", min: 500,   max: 2500  },
+  { id: "M102",  name: "M 102 | You Are Now Entering Canada",      floor: "Mezzanine",   type: "Classroom", min: 2000,   max: 8500  },
   { id: "M115",  name: "M 115 | Mittal Office",            floor: "Mezzanine",   type: "Office",    min: 1000,  max: 5000  },
   { id: "M116",  name: "M 116 | Mulvaney Office",          floor: "Mezzanine",   type: "Office",    min: 1000,  max: 5000  },
   { id: "M131",  name: "M 131 | Casino Royale",                  floor: "Mezzanine",   type: "Lab",       min: 800,   max: 4000  },
