@@ -48,7 +48,7 @@ const ROOMS = [
   // MEZZANINE
   { id: "M101",  name: "🔐 M 101 | The PhD Student Computer Lab",        floor: "Mezzanine",   type: "Lab",       min: 9000,  max: 15000  },
   { id: "M102",  name: "M 102 | You Are Now Entering Canada",      floor: "Mezzanine",   type: "Classroom", min: 2000,   max: 8500  },
-  { id: "M115",  name: "M 115 | Mittal Office",            floor: "Mezzanine",   type: "Office",    min: 1000,  max: 5000  },
+  { id: "M115",  name: "M 115 | Le clair de lune",            floor: "Mezzanine",   type: "Office",    min: 2000,  max: 8000  },
   { id: "M116",  name: "M 116 | Mulvaney Office",          floor: "Mezzanine",   type: "Office",    min: 1000,  max: 5000  },
   { id: "M131",  name: "M 131 | Casino Royale",                  floor: "Mezzanine",   type: "Lab",       min: 2000,   max: 8000  },
   { id: "M132",  name: "M 132 | Paracha/Grigg Office",     floor: "Mezzanine",   type: "Office",    min: 800,   max: 3500  },
@@ -111,6 +111,7 @@ const PLAYERS = [
   // MEZZANINE
   { id: "player_computerlab",   name: "Keith Rupert Murdoch",           roomId: "M101",  emoji: "🏦", floor: "Mezzanine"   },
   { id: "player_birss",       name: "Hayley Birss",          roomId: "M102",  emoji: "💶", floor: "Mezzanine"   },
+  { id: "player_yao",   name: "Mahtab Mahmoudi",           roomId: "M115",  emoji: "💶", floor: "Mezzanine"   },
   { id: "player_yao",   name: "Qicheng Yao",           roomId: "M131",  emoji: "💶", floor: "Mezzanine"   },
   { id: "player_silva",   name: "Kylo Silva",           roomId: "M134",  emoji: "💶", floor: "Mezzanine"   },
 
