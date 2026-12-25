@@ -24,7 +24,7 @@ const ROOMS = [
   // BASEMENT
   { id: "H001",  name: "H 001 | Grad Student Lab",         floor: "Basement",    type: "Lab",       min: 500,   max: 2500  },
   { id: "H001A", name: "H 001A | Liminal Space",  floor: "Basement",    type: "Lab",       min: 1500,   max: 7000  },
-  { id: "H002",  name: "H 002 | Dietler Lab",              floor: "Basement",    type: "Lab",       min: 1000,  max: 5000  },
+  { id: "H002",  name: "H 002 | Jekyll-on-Hyde, West Featherstonehaugh",              floor: "Basement",    type: "Lab",       min: 1000,  max: 5000  },
   { id: "H006",  name: "H 006 | Newman Lab",               floor: "Basement",    type: "Lab",       min: 800,   max: 3500  },
   { id: "H006A", name: "H 006A | Newman Lab Annex",        floor: "Basement",    type: "Lab",       min: 300,   max: 1500  },
   { id: "H016",  name: "H 016 | The Toxic Avenger Lab",            floor: "Basement",    type: "Lab",       min: 1500,   max: 7000  },
@@ -98,6 +98,7 @@ const ROOMS = [
 const PLAYERS = [
   // BASEMENT
   { id: "player_schroff",       name: "Tavin Schroff",            roomId: "H001A",  emoji: "💵", floor: "Basement" },
+  { id: "player_mcclinton",       name: "Kelly McClinton",            roomId: "H002",  emoji: "💵", floor: "Basement" },
   { id: "player_mcconnell",       name: "Reed McConnell",            roomId: "H016",  emoji: "💵", floor: "Basement" },
   { id: "player_tuttle",       name: "Carlos Norris",            roomId: "H027",  emoji: "🏦", floor: "Basement" },
 
