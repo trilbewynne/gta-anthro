@@ -44,7 +44,7 @@
 
   <div class="text-center">
     <a href="leaderboard.html" class="btn btn-secondary btn-sm" style="display:inline-flex;width:auto;">
-      📊 Live Leaderboard
+      Live Leaderboard
     </a>
   </div>
 
@@ -86,7 +86,7 @@ document.addEventListener("DOMContentLoaded", () => {
   sorted.forEach(p => {
     const opt = document.createElement("option");
     opt.value = p.id;
-    opt.textContent = p.emoji + "\u00A0" + p.name.replace(/ /g, "\u00A0");
+    opt.textContent = p.name.replace(/ /g, "\u00A0");
     sel.appendChild(opt);
   });
 
