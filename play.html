@@ -69,7 +69,7 @@
 
   <hr class="divider"/>
   <div style="display:flex;gap:0.6rem;">
-    <a href="leaderboard.html?player=" id="lb-link" class="btn btn-secondary" style="flex:1;text-decoration:none;">📊 Leaderboard</a>
+    <a href="leaderboard.html?player=" id="lb-link" class="btn btn-secondary" style="flex:1;text-decoration:none;">Leaderboard</a>
     <a href="index.html" class="btn btn-secondary btn-sm" style="width:auto;padding:0.75rem 1rem;">← Switch player</a>
   </div>
 </div>
@@ -195,7 +195,7 @@ async function loadHeistLog() {
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <div>
             <div style="font-weight:600;font-size:0.95rem;">
-              ${target ? target.emoji + " " + target.name : h.victim_id}
+              ${target ? target.name : h.victim_id}
             </div>
             <div style="font-size:0.78rem;color:var(--muted);">
               ${room ? room.name : h.room_id} · ${timeStr}
