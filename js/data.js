@@ -58,7 +58,7 @@ const ROOMS = [
   { id: "MLOUNGE", name: "Mezzanine Lounge",               floor: "Mezzanine",   type: "Lounge",    min: 500,   max: 3000  },
 
   // SECOND FLOOR
-  { id: "H201",  name: "H 201 | Denotation: Office",             floor: "Second Floor", type: "Office",   min: 2000,  max: 9000  },
+  { id: "H201",  name: "H 201 | Denotation < Connotation",             floor: "Second Floor", type: "Office",   min: 2000,  max: 9000  },
   { id: "H202",  name: "H 202 | Nsabimana Office",         floor: "Second Floor", type: "Office",   min: 2000,  max: 9000  },
   { id: "H205",  name: "H 205 | Takabvirwa Office",        floor: "Second Floor", type: "Office",   min: 2000,  max: 9000  },
   { id: "H206",  name: "H 206 | Kelly Office",             floor: "Second Floor", type: "Office",   min: 2000,  max: 9000  },
